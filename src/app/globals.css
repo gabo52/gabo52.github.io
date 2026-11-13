@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens: papel clínico en claro, monitor de ecógrafo en oscuro. */
+:root {
+  --bg: #f5f4ef;
+  --surface: #fbfaf7;
+  --ink: #15191c;
+  --muted: #545c63;
+  --faint: #8a9198;
+  --line: #dcd8cd;
+  --accent: #0b6e66;
+  --accent-soft: #d8ebe7;
+  --pending: #a3460e;
+  --scan-bg: #0c1114;
+  --scan-ink: #cfe9e4;
+}
+
+.dark {
+  --bg: #0b0f11;
+  --surface: #11171a;
+  --ink: #e4e9e7;
+  --muted: #9aa6a3;
+  --faint: #6c7875;
+  --line: #222b2f;
+  --accent: #5fd4c3;
+  --accent-soft: #12302c;
+  --pending: #f0a36b;
+  --scan-bg: #070a0c;
+  --scan-ink: #cfe9e4;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-pending: var(--pending);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+html,
+body {
+  /* La cuadrícula del hero sangra a todo el ancho; clip no rompe position: sticky. */
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Fondo de cuadrícula milimetrada, muy tenue. */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+/* Barrido del transductor en la figura del hero. */
+@keyframes sweep {
+  0% { transform: rotate(-38deg); }
+  50% { transform: rotate(38deg); }
+  100% { transform: rotate(-38deg); }
+}
+.scan-sweep {
+  transform-box: view-box;
+  transform-origin: 200px 24px;
+  animation: sweep 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scan-sweep { animation: none; opacity: 0; }
+}
+
+/* Íconos del botón de tema: se intercambian solo con CSS (sin parpadeo). */
+.theme-icon-sun { display: none; }
+.dark .theme-icon-sun { display: block; }
+.dark .theme-icon-moon { display: none; }

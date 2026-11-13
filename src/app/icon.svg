@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#15191c"/>
+  <path d="M32 10 L13 46 A36 36 0 0 0 51 46 Z" fill="#0b6e66" opacity="0.35"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="600" fill="#e4e9e7">GD</text>
+</svg>

@@ -1,0 +1,469 @@
+import type { ReactNode } from "react";
+import type { Content, LinkItem } from "@/content/types";
+import { LINKS, PENDING, SITE_URL } from "@/lib/site";
+import { HeroFigure } from "./HeroFigure";
+import { LangSwitch, ThemeToggle } from "./HeaderControls";
+import { PendingChip, Txt } from "./Pending";
+
+/* ---------- piezas pequeñas ---------- */
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <path d="M3.5 8.5l5-5M4.5 3.5h4v4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function OutLink({ link, pendingTitle }: { link: LinkItem; pendingTitle: string }) {
+  if (!link.href) {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-sm text-faint">
+        {link.label} <PendingChip title={pendingTitle} />
+      </span>
+    );
+  }
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1 text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+    >
+      {link.label}
+      <Arrow />
+    </a>
+  );
+}
+
+function Chips({ items, label }: { items: string[]; label: string }) {
+  return (
+    <ul aria-label={label} className="flex flex-wrap gap-1.5">
+      {items.map((s) => (
+        <li key={s} className="rounded-sm border border-line bg-bg px-2 py-0.5 font-mono text-xs text-muted">
+          {s}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-1 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+      <dt className="pt-0.5 font-mono text-[11px] tracking-widest text-faint uppercase">{label}</dt>
+      <dd className="text-[0.95rem] leading-relaxed text-ink/90">{children}</dd>
+    </div>
+  );
+}
+
+function Section({
+  id,
+  index,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  index: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-16 sm:py-20">
+      <div className="grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
+        <header className="lg:sticky lg:top-24 lg:self-start">
+          <p className="font-mono text-xs text-accent">{index}</p>
+          <h2 id={`${id}-title`} className="mt-2 text-2xl font-semibold tracking-tight">
+            {title}
+          </h2>
+          {intro && <p className="mt-3 max-w-prose text-sm leading-relaxed text-muted">{intro}</p>}
+        </header>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- página ---------- */
+
+export function Portfolio({ c }: { c: Content }) {
+  const isEs = c.locale === "es";
+  const otherHref = isEs ? "/en/" : "/";
+  const otherLang = isEs ? "en" : "es";
+  const ui = c.ui;
+  const nav = [
+    ["research", ui.nav.research],
+    ["projects", ui.nav.projects],
+    ["experience", ui.nav.experience],
+    ["skills", ui.nav.skills],
+    ["contact", ui.nav.contact],
+  ] as const;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Gabriel Durán",
+    jobTitle: c.hero.role,
+    url: SITE_URL + (isEs ? "/" : "/en/"),
+    email: `mailto:${LINKS.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Pontificia Universidad Católica del Perú" },
+    sameAs: [LINKS.github, LINKS.linkedin],
+    knowsAbout: ["Machine Learning", "Deep Learning", "PyTorch", "Medical imaging", "Lung ultrasound"],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-md bg-ink px-3 py-2 text-sm text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        {ui.skip}
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <a href="#top" className="flex items-center gap-2.5" aria-label="Gabriel Durán">
+            <span aria-hidden="true" className="grid size-8 place-items-center rounded-md bg-ink font-mono text-xs font-medium text-bg">
+              GD
+            </span>
+            <span className="hidden font-mono text-sm text-muted sm:inline">gabriel durán</span>
+          </a>
+          <nav aria-label={isEs ? "Secciones" : "Sections"} className="hidden md:block">
+            <ul className="flex items-center gap-6 text-sm text-muted">
+              {nav.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="transition-colors hover:text-ink">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-2">
+            <LangSwitch href={otherHref} hrefLang={otherLang} label={ui.langSwitch.label} target={ui.langSwitch.target} />
+            <ThemeToggle label={ui.themeToggle} />
+          </div>
+        </div>
+      </header>
+
+      <main id="main" className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* ---------- Hero ---------- */}
+        <section id="top" aria-labelledby="hero-title" className="relative py-14 sm:py-20 lg:py-24">
+          <div aria-hidden="true" className="grid-paper pointer-events-none absolute inset-x-[-50vw] inset-y-0 -z-10" />
+          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <p className="flex items-center gap-2 font-mono text-xs tracking-wide text-muted">
+                <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                {c.hero.eyebrow}
+              </p>
+              <h1 id="hero-title" className="mt-5 text-5xl font-semibold tracking-tight sm:text-6xl">
+                Gabriel Durán
+              </h1>
+              <p className="mt-3 font-mono text-lg text-accent sm:text-xl">{c.hero.role}</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{c.hero.value}</p>
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-faint">
+                {c.hero.facts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href="#research"
+                  className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+                >
+                  {c.hero.ctaPrimary}
+                </a>
+                <a
+                  href={LINKS.cvEs}
+                  download
+                  className="inline-flex h-11 items-center gap-2 rounded-md border border-line bg-surface px-5 text-sm font-medium transition-colors hover:border-accent"
+                >
+                  {c.hero.ctaCv}
+                  <span className="font-mono text-[10px] text-faint">PDF</span>
+                </a>
+                <span className="mx-1 hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
+                <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+                  GitHub
+                </a>
+                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+            <div className="mx-auto w-full max-w-md lg:max-w-none">
+              <HeroFigure caption={c.hero.figureCaption} />
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Sobre mí ---------- */}
+        <Section id="about" index="00" title={c.about.title}>
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
+            {c.about.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Section>
+
+        {/* ---------- Investigación ---------- */}
+        <Section id="research" index="01" title={c.research.title} intro={c.research.intro}>
+          <div className="space-y-8">
+            {c.research.items.map((r) => (
+              <article key={r.id} aria-labelledby={`${r.id}-t`} className="rounded-lg border border-line bg-surface p-5 sm:p-7">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                  <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-accent">{r.tag}</span>
+                  <span className="text-faint">{r.period}</span>
+                </div>
+                <h3 id={`${r.id}-t`} className="mt-3 text-xl font-semibold tracking-tight">
+                  {r.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted">{r.lab}</p>
+
+                <ul
+                  aria-label={ui.metrics}
+                  className={`mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line ${
+                    r.metrics.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-2"
+                  }`}
+                >
+                  {r.metrics.map((m) => (
+                    <li key={m.label} className="bg-surface px-4 py-3">
+                      <p className="font-mono text-xl text-ink">
+                        {m.value === PENDING ? <PendingChip title={ui.pendingTitle} /> : m.value}
+                      </p>
+                      <p className="mt-1 text-xs text-muted">{m.label}</p>
+                    </li>
+                  ))}
+                </ul>
+                {r.metricsNote && <p className="mt-2 font-mono text-[11px] leading-relaxed text-faint">{r.metricsNote}</p>}
+
+                <dl className="mt-6 space-y-4">
+                  <Field label={ui.problem}>{r.problem}</Field>
+                  <Field label={ui.approach}>{r.approach}</Field>
+                  <Field label={ui.models}>
+                    <ul className="flex flex-wrap gap-1.5">
+                      {r.models.map((m) => (
+                        <li key={m} className="rounded-sm border border-accent/40 px-2 py-0.5 font-mono text-xs text-accent">
+                          <Txt title={ui.pendingTitle}>{m}</Txt>
+                        </li>
+                      ))}
+                    </ul>
+                  </Field>
+                  <Field label={ui.impact}>{r.impact}</Field>
+                  <Field label={ui.stack}>
+                    <Chips items={r.stack} label={ui.stack} />
+                  </Field>
+                </dl>
+
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
+                  {r.links.map((l) => (
+                    <OutLink key={l.label} link={l} pendingTitle={ui.pendingTitle} />
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        {/* ---------- Proyectos ---------- */}
+        <Section id="projects" index="02" title={c.projects.title} intro={c.projects.intro}>
+          <div className="grid gap-6 xl:grid-cols-2">
+            {c.projects.items.map((p) => (
+              <article key={p.id} aria-labelledby={`${p.id}-t`} className="flex flex-col rounded-lg border border-line bg-surface p-5 sm:p-6">
+                <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{p.kind}</p>
+                <h3 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
+                  {p.title}
+                </h3>
+                <dl className="mt-4 flex-1 space-y-3 text-sm leading-relaxed">
+                  {(
+                    [
+                      [ui.problem, p.problem],
+                      [ui.solution, p.solution],
+                      [ui.role, p.role],
+                      [ui.result, p.result],
+                    ] as const
+                  ).map(([k, v]) => (
+                    <div key={k}>
+                      <dt className="font-mono text-[11px] tracking-widest text-faint uppercase">{k}</dt>
+                      <dd className="mt-0.5 text-ink/90">
+                        <Txt title={ui.pendingTitle}>{v}</Txt>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-5">
+                  <Chips items={p.stack} label={ui.stack} />
+                </div>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
+                  {p.links.map((l) => (
+                    <OutLink key={l.label} link={l} pendingTitle={ui.pendingTitle} />
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-mono text-xs tracking-widest text-faint uppercase">{ui.moreOnGithub}</h3>
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {c.more.map((m) => (
+                <li key={m.name} className="grid gap-1 py-3 sm:grid-cols-[14rem_7rem_1fr] sm:gap-4">
+                  <a href={m.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-sm text-accent hover:underline">
+                    {m.name}
+                    <Arrow />
+                  </a>
+                  <span className="font-mono text-xs text-faint sm:pt-0.5">{m.lang}</span>
+                  <span className="text-sm text-muted">{m.desc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        {/* ---------- Experiencia ---------- */}
+        <Section id="experience" index="03" title={c.experience.title}>
+          <ol className="space-y-10">
+            {c.experience.jobs.map((j) => (
+              <li key={j.org} className="grid gap-2 sm:grid-cols-[10rem_1fr] sm:gap-8">
+                <p className="font-mono text-xs leading-6 text-faint">{j.period}</p>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {j.role} <span className="font-normal text-muted">· {j.org}</span>
+                  </h3>
+                  <p className="text-sm text-faint">{j.place}</p>
+                  <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed">
+                    {j.bullets.map((b) => (
+                      <li key={b} className="relative pl-4 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2 before:bg-accent">
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                  {j.note && (
+                    <p className="mt-3 inline-flex items-center gap-2 rounded-sm bg-bg px-2 py-1 font-mono text-[11px] text-muted ring-1 ring-line">
+                      <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                        <rect x="3" y="7" width="10" height="7" rx="1.5" />
+                        <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                      </svg>
+                      {j.note}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 rounded-lg border border-line bg-surface p-5 sm:p-6">
+            <h3 className="font-mono text-xs tracking-widest text-faint uppercase">{ui.education}</h3>
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-semibold">{c.experience.education.degree}</p>
+              <p className="font-mono text-xs text-faint">{c.experience.education.period}</p>
+            </div>
+            <p className="text-sm text-muted">{c.experience.education.school}</p>
+            <ul className="mt-3 space-y-1 text-sm leading-relaxed">
+              {c.experience.education.details.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        {/* ---------- Habilidades ---------- */}
+        <Section id="skills" index="04" title={c.skills.title}>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {c.skills.groups.map((g) => (
+              <div key={g.name}>
+                <dt className="font-mono text-xs tracking-widest text-faint uppercase">{g.name}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {g.items.map((s) => (
+                      <li key={s} className="rounded-md border border-line bg-surface px-2.5 py-1 text-sm">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        {/* ---------- Certificaciones y actividades ---------- */}
+        <Section id="credentials" index="05" title={c.credentials.title}>
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <h3 className="font-mono text-xs tracking-widest text-faint uppercase">{c.credentials.certsTitle}</h3>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
+                {c.credentials.certs.map((cert) => (
+                  <li key={cert.name} className="py-3">
+                    <p className="font-medium">{cert.name}</p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                      {cert.issuer === PENDING ? <PendingChip title={ui.pendingTitle} /> : cert.issuer}
+                      <span aria-hidden="true">·</span>
+                      <OutLink link={{ label: isEs ? "Credencial" : "Credential", href: cert.href }} pendingTitle={ui.pendingTitle} />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-xs tracking-widest text-faint uppercase">{c.credentials.activitiesTitle}</h3>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
+                {c.credentials.activities.map((a) => (
+                  <li key={a.name} className="grid grid-cols-[3.5rem_1fr] gap-3 py-3">
+                    <span className="font-mono text-xs leading-6 text-faint">{a.year}</span>
+                    <p>
+                      <span className={a.role === "Ponente" || a.role === "Speaker" ? "font-semibold text-accent" : "text-muted"}>
+                        {a.role}
+                      </span>{" "}
+                      · {a.name}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+
+        {/* ---------- Contacto ---------- */}
+        <Section id="contact" index="06" title={c.contact.title}>
+          <p className="max-w-xl text-lg leading-relaxed">{c.contact.text}</p>
+          <a
+            href={`mailto:${LINKS.email}`}
+            className="mt-6 inline-block font-mono text-lg break-all text-accent underline decoration-accent/30 underline-offset-8 hover:decoration-accent sm:text-2xl"
+          >
+            {LINKS.email}
+          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={LINKS.cvEs}
+              download
+              className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+            >
+              {c.contact.cv}
+            </a>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line bg-surface px-5 text-sm font-medium hover:border-accent">
+              LinkedIn <Arrow />
+            </a>
+            <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line bg-surface px-5 text-sm font-medium hover:border-accent">
+              GitHub <Arrow />
+            </a>
+          </div>
+          <p className="mt-4">
+            <OutLink link={c.contact.cvOther} pendingTitle={ui.pendingTitle} />
+          </p>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 font-mono text-xs text-faint sm:px-6">
+          <p>© 2026 Gabriel Durán</p>
+          <p>{ui.footer}</p>
+        </div>
+      </footer>
+    </>
+  );
+}

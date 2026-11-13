@@ -1,0 +1,302 @@
+import { PENDING } from "@/lib/site";
+import type { Content } from "./types";
+
+export const en: Content = {
+  locale: "en",
+  meta: {
+    title: "Gabriel Durán · Machine Learning Engineer",
+    description:
+      "Junior Machine Learning Engineer based in Lima, Peru. Deep learning for healthcare (lung ultrasound) and automation, from the PyTorch model to the production app.",
+    ogAlt: "Gabriel Durán, Machine Learning Engineer: applied AI for healthcare and automation.",
+  },
+  ui: {
+    skip: "Skip to content",
+    nav: {
+      research: "Research",
+      projects: "Projects",
+      experience: "Experience",
+      skills: "Skills",
+      contact: "Contact",
+    },
+    langSwitch: { label: "Leer en español", target: "ES" },
+    themeToggle: "Toggle light and dark mode",
+    problem: "Problem",
+    approach: "Approach",
+    models: "Models",
+    metrics: "Metrics",
+    impact: "Impact",
+    solution: "Solution",
+    stack: "Stack",
+    role: "My role",
+    result: "Outcome",
+    education: "Education",
+    moreOnGithub: "Also on GitHub",
+    pendingTitle: "Missing data, to be completed",
+    footer: "Built with Next.js and hosted on GitHub Pages.",
+  },
+  hero: {
+    eyebrow: "Machine Learning Engineer · Junior AI Engineer",
+    role: "Machine Learning Engineer",
+    value:
+      "Applied AI for healthcare and automation: I train deep learning models and take them all the way to an application other people can use.",
+    facts: ["Lima, Peru", "B.S. Computer Engineering, PUCP · top 20%", "Spanish (native) · English B2"],
+    ctaPrimary: "See research",
+    ctaCv: "Download CV",
+    figureCaption: "fig. 01 — lung ultrasound sector scan (illustration)",
+  },
+  about: {
+    title: "About me",
+    paragraphs: [
+      "I hold a B.S. in Computer Engineering from PUCP (Pontifical Catholic University of Peru). My thesis trains deep learning models that tell healthy from diseased lungs in ultrasound images, aimed at rural areas where a specialist is not always nearby.",
+      "I enjoy the whole problem: preparing the data, training and comparing models, then putting them behind an API and a user interface. At PwC I automated processes with bots and web scraping, and as a teaching assistant at PUCP I support courses in Machine Learning, Deep Learning and NLP.",
+      "I'm looking for my first ML / AI Engineer role, on a team where models make it to production.",
+    ],
+  },
+  research: {
+    title: "Research",
+    intro:
+      "Two lines of work on lung ultrasound at PUCP's Digital Signal Processing and Artificial Intelligence labs.",
+    items: [
+      {
+        id: "lus-classification",
+        tag: "Thesis",
+        title: "Lung ultrasound classification for rural areas",
+        period: "2024 – 2026",
+        lab: "Digital Signal Processing Lab & Artificial Intelligence Lab, PUCP",
+        problem:
+          "Lung ultrasound is portable and low-cost, but reading it takes expertise that is scarce in rural areas. The question: can a model help tell healthy from diseased lungs?",
+        approach:
+          "I built the dataset by combining COVIDx-US (open source) with lung ultrasound videos acquired with the VSI protocol in rural Peru. With OpenCV I cropped the videos, masked out logos and kept the frames showing A- or B-lines. I then fine-tuned 27 pretrained PyTorch models across 4 experiments, splitting train and test by patient to avoid leakage between near-identical frames. I picked the model using F1, ROC curves and Grad-CAM, and deployed it in an offline web app (React + Flask) that runs on a laptop.",
+        models: [
+          "27 models · transfer learning",
+          "VGG",
+          "ResNet",
+          "DenseNet",
+          "GoogleNet / Inception",
+          "EfficientNet",
+          "MobileNetV3 Small (selected)",
+        ],
+        metrics: [
+          { label: "Accuracy", value: "97.9%" },
+          { label: "F1-score", value: "97.9%" },
+          { label: "Sensitivity", value: "100%" },
+          { label: "Specificity", value: "95.7%" },
+        ],
+        metricsNote:
+          "MobileNetV3 Small. Evaluated on the rural test set: 326 frames from 4 patients never seen in training.",
+        impact:
+          "I chose MobileNetV3 Small, not the model with the highest F1, because its Grad-CAM focuses on A-lines (healthy lung) and B-lines (diseased lung), so health staff can see what the prediction is based on. It is also the lightest of the 27 (1.1M parameters, 5.6 MB), which matters on low-resource hardware. This is research work, not a validated clinical device.",
+        stack: ["PyTorch", "torchvision", "OpenCV", "Grad-CAM", "Flask", "React"],
+        links: [
+          { label: "App repository", href: null },
+          { label: "Thesis", href: null },
+        ],
+      },
+      {
+        id: "lus-segmentation",
+        tag: "Research",
+        title: "Artifact segmentation in lung ultrasound",
+        period: "2025",
+        lab: "Digital Signal Processing Lab, PUCP",
+        problem:
+          "In lung ultrasound, diagnosis relies on artifacts in the video such as the pleural line, A-lines and B-lines. Locating them automatically makes a model's output easier to interpret.",
+        approach:
+          "I analyzed lung ultrasound videos to identify and characterize those artifacts, then trained and compared three multi-class segmentation architectures with PyTorch Lightning, tracking metrics with torchmetrics.",
+        models: ["U-Net", "Attention U-Net", "Multi Attention U-Net"],
+        metrics: [
+          { label: "Dice / IoU", value: PENDING },
+          { label: "Segmented artifacts", value: PENDING },
+        ],
+        impact:
+          "A mask shows where the evidence is in the image, not just a label. That makes it easier for health staff to review what the model found.",
+        stack: ["PyTorch Lightning", "PyTorch", "segmentation_models_pytorch", "torchmetrics"],
+        links: [{ label: "Repository", href: null }],
+      },
+    ],
+  },
+  projects: {
+    title: "Featured projects",
+    intro: "Full stack tools and systems: from the interface to the service that runs the model or algorithm.",
+    items: [
+      {
+        id: "medical-flashcards-rag",
+        kind: "LLM · RAG",
+        title: "Medical flashcard generator with RAG",
+        problem:
+          "Turning medical textbooks and notes into study cards takes time, and an LLM without sources can make answers up.",
+        solution:
+          "For each clinical area, the back end runs a hybrid search (BM25 + embeddings + reranker) over medical textbooks and calls Llama 3.1 8B through Ollama, with structured output via JSON Schema and retries. Every card carries its sources (book and passage) and a support score. It supports Q&A, cloze and multiple-choice cards, with export to Anki.",
+        stack: ["Python", "Flask", "Ollama", "Llama 3.1", "RAG", "pytest", "Next.js"],
+        role:
+          "Team of 5. I rebuilt the RAG back end in a pull request merged into main: per-area retrieval, validated JSON output, sources, support score, clear HTTP errors (400/422/503) and 110 pytest tests that run without the LLM.",
+        result: "Merged in October 2026. [PENDIENTE: card quality evaluation]",
+        links: [
+          { label: "Repository", href: "https://github.com/a20190202/PLN_Medical_Flashcard" },
+          { label: "Pull request", href: "https://github.com/a20190202/PLN_Medical_Flashcard/pull/4" },
+        ],
+      },
+      {
+        id: "video-frame-classifier",
+        kind: "Data tooling · ML",
+        title: "Video Frame Classifier",
+        problem:
+          "Building a dataset from videos means reviewing and labeling frames one by one, which is slow and error-prone.",
+        solution:
+          "Web app that extracts frames from a video with OpenCV (one in three), shows them in a Next.js interface and lets you label them as normal, abnormal or discarded with keyboard shortcuts (← → N A I). Labels are exported to CSV with pandas.",
+        stack: ["Next.js", "TypeScript", "Tailwind", "Flask", "OpenCV", "pandas"],
+        role: "Sole developer, front end and back end.",
+        result: "[PENDIENTE: real usage, e.g. how many frames were labeled and for which dataset]",
+        links: [
+          { label: "Repository", href: "https://github.com/gabo52/Video-Frame-Classifier" },
+          { label: "Demo", href: null },
+        ],
+      },
+      {
+        id: "pap-smear-analyzer",
+        kind: "Computer vision · Prototype",
+        title: "Pap Smear Analyzer",
+        problem: "Reviewing Pap smear cytology images means locating and counting cells by hand.",
+        solution:
+          "Web prototype: upload and crop an image, a Flask service runs a YOLOv8 detector (Ultralytics + OpenCV) and returns the annotated image with per-class counts and average confidence. Analyses are kept in a history.",
+        stack: ["Next.js", "TypeScript", "shadcn/ui", "Flask", "YOLOv8", "OpenCV"],
+        role: "Sole developer: UI, API and model integration.",
+        result:
+          "Working end-to-end prototype. The detector still uses the base YOLOv8n weights. [PENDIENTE: model trained on cytology data and its metrics]",
+        links: [
+          { label: "Repository", href: "https://github.com/gabo52/PaperSmealWeb" },
+          { label: "Demo", href: null },
+        ],
+      },
+      {
+        id: "sentiment-cms",
+        kind: "Full stack · NLP",
+        title: "Villaizan CMS with sentiment analysis",
+        problem:
+          "Managing an ice cream shop's content and automatically understanding the tone of its customers' comments.",
+        solution:
+          "Turborepo monorepo: CMS and landing page in Next.js, a NestJS API with Prisma, and a Flask service that labels each comment as positive, neutral or negative with a multilingual BERT model (Hugging Face Transformers), deployed on AWS. It includes a sentiment dashboard with trends over time, distribution, a word cloud and filters by date and product.",
+        stack: ["Next.js", "NestJS", "Prisma", "Flask", "Transformers", "TypeScript", "AWS"],
+        role:
+          "Team Scrum Master and the repository's top contributor (121 commits). I built the sentiment service, the sentiment and survey dashboard, and the Villaparadas module.",
+        result: "Delivered in the 2024-2 term. [PENDIENTE: demo or screenshots]",
+        links: [
+          { label: "Repository", href: "https://github.com/JuanAngelo1/DP2-Villaizan-CMS" },
+          { label: "Demo", href: null },
+        ],
+      },
+      {
+        id: "ant-colony-routing",
+        kind: "Optimization · Back end",
+        title: "Air cargo package routing",
+        problem: "Deciding which flights each package should take when there are many possible combinations between airports.",
+        solution:
+          "Ant colony optimization (ACO) metaheuristic that plans each package's route across flights, with a Spring Boot back end.",
+        stack: ["Java", "Spring Boot"],
+        role: "I implemented the ant colony algorithm and built the back end.",
+        result: PENDING,
+        links: [{ label: "Repository", href: null }],
+      },
+    ],
+  },
+  experience: {
+    title: "Experience",
+    jobs: [
+      {
+        org: "PwC Peru",
+        role: "Technology & Innovation Intern",
+        period: "Dec 2025 – Aug 2026",
+        place: "Lima, Peru",
+        bullets: [
+          "Built bots that extract unstructured information from PDF documents to automate accounting processes.",
+          "Built web scraping applications and automated data extraction from SAP for accounting clients.",
+          "Delivered AI training sessions to more than 40 technical and non-technical colleagues.",
+        ],
+        note: "Client work under confidentiality: no code or data is published.",
+      },
+      {
+        org: "Pontifical Catholic University of Peru (PUCP)",
+        role: "Teaching Assistant (Jefe de práctica)",
+        period: "Mar 2025 – present",
+        place: "Lima, Peru",
+        bullets: [
+          "Support six undergraduate courses, including Machine Learning, Deep Learning, Natural Language Processing and Artificial Intelligence.",
+          "Lead lab sessions and grade exams, presentations and projects.",
+        ],
+      },
+      {
+        org: "Finnerve",
+        role: "Software Development & QA Intern",
+        period: "Feb 2024 – Aug 2024",
+        place: "Remote",
+        bullets: [
+          "Designed and ran automated and manual tests for a financial management platform.",
+          "Provided technical support by diagnosing and reporting bugs.",
+        ],
+      },
+    ],
+    education: {
+      school: "Pontifical Catholic University of Peru (PUCP)",
+      degree: "B.S. in Computer Engineering",
+      period: "2020 – 2026",
+      details: [
+        "Top 20% of the class (quinto superior).",
+        "Thesis: a deep learning model to detect healthy and diseased lungs in rural areas using ultrasound images.",
+      ],
+    },
+  },
+  more: [
+    {
+      name: "LenguajeDeProgramacion1",
+      href: "https://github.com/gabo52/LenguajeDeProgramacion1",
+      lang: "C++",
+      desc: "Solutions to course assessments, open to pull requests from other students. 15 stars.",
+    },
+    {
+      name: "OAC",
+      href: "https://github.com/gabo52/OAC",
+      lang: "C · Assembly",
+      desc: "Computer Organization & Architecture: inner product and image contrast stretching in x86 assembly with SIMD.",
+    },
+  ],
+  skills: {
+    title: "Skills",
+    groups: [
+      {
+        name: "ML & deep learning",
+        items: ["PyTorch", "PyTorch Lightning", "TensorFlow", "scikit-learn", "NumPy", "pandas", "OpenCV"],
+      },
+      {
+        name: "LLMs & NLP",
+        items: ["RAG", "Ollama", "Hugging Face Transformers", "BM25 + embeddings"],
+      },
+      { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++", "C#"] },
+      {
+        name: "Development & deployment",
+        items: ["Flask", "React", "Next.js", "NestJS", "Node.js", "Spring Boot", "AWS", "SQL", "Git", "Claude Code"],
+      },
+      { name: "Spoken languages", items: ["Spanish (native)", "English B2 · work experience in the US"] },
+    ],
+  },
+  credentials: {
+    title: "Certifications & activities",
+    certsTitle: "Certifications",
+    certs: [
+      { name: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", href: null },
+      { name: "Scrum Fundamentals", issuer: PENDING, href: null },
+      { name: "Alteryx Foundation", issuer: "Alteryx", href: null },
+    ],
+    activitiesTitle: "Activities",
+    activities: [
+      { role: "Speaker", name: "Winter Camp on Artificial Intelligence, PUCP", year: "2026" },
+      { role: "Attendee", name: "Machine Learning Summer School, UCSP", year: "2025" },
+      { role: "Attendee", name: "IEEE UFFC Latin American Ultrasonics Workshop, PUCP", year: "2026" },
+    ],
+  },
+  contact: {
+    title: "Contact",
+    text: "Hiring for an ML or AI Engineer role, or working on a project where a model has to reach production? Let's talk.",
+    email: "Send an email",
+    cv: "Download CV (PDF, Spanish)",
+    cvOther: { label: "CV in English", href: null },
+  },
+};
