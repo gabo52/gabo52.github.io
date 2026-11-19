@@ -1,9 +1,61 @@
 import type { ReactNode } from "react";
 import type { Content, LinkItem } from "@/content/types";
-import { LINKS, PENDING, SITE_URL } from "@/lib/site";
+import { isPending, LINKS, PENDING, SHOW_PENDING, SITE_URL } from "@/lib/site";
 import { HeroFigure } from "./HeroFigure";
 import { LangSwitch, ThemeToggle } from "./HeaderControls";
 import { PendingChip, Txt } from "./Pending";
+
+/* ---------- filtros de datos pendientes ---------- */
+
+const visibleLinks = (links: LinkItem[]) => (SHOW_PENDING ? links : links.filter((l) => l.href));
+const visibleText = (text: string | undefined): text is string => !!text && (SHOW_PENDING || !isPending(text));
+
+function LinkRow({ links, pendingTitle }: { links: LinkItem[]; pendingTitle: string }) {
+  const shown = visibleLinks(links);
+  if (shown.length === 0) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
+      {shown.map((l) => (
+        <OutLink key={l.label} link={l} pendingTitle={pendingTitle} />
+      ))}
+    </div>
+  );
+}
+
+function MetricsGrid({
+  metrics,
+  note,
+  label,
+  pendingTitle,
+}: {
+  metrics: Content["research"]["items"][number]["metrics"];
+  note?: string;
+  label: string;
+  pendingTitle: string;
+}) {
+  const shown = SHOW_PENDING ? metrics : metrics.filter((m) => !isPending(m.value));
+  if (shown.length === 0) return null;
+  return (
+    <>
+      <ul
+        aria-label={label}
+        className={`mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line ${
+          shown.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-2"
+        }`}
+      >
+        {shown.map((m) => (
+          <li key={m.label} className="bg-surface px-4 py-3">
+            <p className="font-mono text-xl text-ink">
+              {m.value === PENDING ? <PendingChip title={pendingTitle} /> : m.value}
+            </p>
+            <p className="mt-1 text-xs text-muted">{m.label}</p>
+          </li>
+        ))}
+      </ul>
+      {note && <p className="mt-2 font-mono text-[11px] leading-relaxed text-faint">{note}</p>}
+    </>
+  );
+}
 
 /* ---------- piezas pequeñas ---------- */
 
@@ -17,6 +69,7 @@ function Arrow() {
 
 function OutLink({ link, pendingTitle }: { link: LinkItem; pendingTitle: string }) {
   if (!link.href) {
+    if (!SHOW_PENDING) return null;
     return (
       <span className="inline-flex items-center gap-1.5 text-sm text-faint">
         {link.label} <PendingChip title={pendingTitle} />
@@ -224,22 +277,7 @@ export function Portfolio({ c }: { c: Content }) {
                 </h3>
                 <p className="mt-1 text-sm text-muted">{r.lab}</p>
 
-                <ul
-                  aria-label={ui.metrics}
-                  className={`mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line ${
-                    r.metrics.length >= 4 ? "md:grid-cols-4" : "md:grid-cols-2"
-                  }`}
-                >
-                  {r.metrics.map((m) => (
-                    <li key={m.label} className="bg-surface px-4 py-3">
-                      <p className="font-mono text-xl text-ink">
-                        {m.value === PENDING ? <PendingChip title={ui.pendingTitle} /> : m.value}
-                      </p>
-                      <p className="mt-1 text-xs text-muted">{m.label}</p>
-                    </li>
-                  ))}
-                </ul>
-                {r.metricsNote && <p className="mt-2 font-mono text-[11px] leading-relaxed text-faint">{r.metricsNote}</p>}
+                <MetricsGrid metrics={r.metrics} note={r.metricsNote} label={ui.metrics} pendingTitle={ui.pendingTitle} />
 
                 <dl className="mt-6 space-y-4">
                   <Field label={ui.problem}>{r.problem}</Field>
@@ -259,11 +297,7 @@ export function Portfolio({ c }: { c: Content }) {
                   </Field>
                 </dl>
 
-                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
-                  {r.links.map((l) => (
-                    <OutLink key={l.label} link={l} pendingTitle={ui.pendingTitle} />
-                  ))}
-                </div>
+                <LinkRow links={r.links} pendingTitle={ui.pendingTitle} />
               </article>
             ))}
           </div>
@@ -286,7 +320,9 @@ export function Portfolio({ c }: { c: Content }) {
                       [ui.role, p.role],
                       [ui.result, p.result],
                     ] as const
-                  ).map(([k, v]) => (
+                  )
+                    .filter(([, v]) => visibleText(v))
+                    .map(([k, v]) => (
                     <div key={k}>
                       <dt className="font-mono text-[11px] tracking-widest text-faint uppercase">{k}</dt>
                       <dd className="mt-0.5 text-ink/90">
@@ -298,11 +334,7 @@ export function Portfolio({ c }: { c: Content }) {
                 <div className="mt-5">
                   <Chips items={p.stack} label={ui.stack} />
                 </div>
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
-                  {p.links.map((l) => (
-                    <OutLink key={l.label} link={l} pendingTitle={ui.pendingTitle} />
-                  ))}
-                </div>
+                <LinkRow links={p.links} pendingTitle={ui.pendingTitle} />
               </article>
             ))}
           </div>
@@ -400,11 +432,23 @@ export function Portfolio({ c }: { c: Content }) {
                 {c.credentials.certs.map((cert) => (
                   <li key={cert.name} className="py-3">
                     <p className="font-medium">{cert.name}</p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted">
-                      {cert.issuer === PENDING ? <PendingChip title={ui.pendingTitle} /> : cert.issuer}
-                      <span aria-hidden="true">·</span>
-                      <OutLink link={{ label: isEs ? "Credencial" : "Credential", href: cert.href }} pendingTitle={ui.pendingTitle} />
-                    </p>
+                    {SHOW_PENDING ? (
+                      <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                        {cert.issuer === PENDING ? <PendingChip title={ui.pendingTitle} /> : cert.issuer}
+                        <span aria-hidden="true">·</span>
+                        <OutLink link={{ label: isEs ? "Credencial" : "Credential", href: cert.href }} pendingTitle={ui.pendingTitle} />
+                      </p>
+                    ) : (
+                      (visibleText(cert.issuer) || cert.href) && (
+                        <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                          {visibleText(cert.issuer) && cert.issuer}
+                          {visibleText(cert.issuer) && cert.href && <span aria-hidden="true">·</span>}
+                          {cert.href && (
+                            <OutLink link={{ label: isEs ? "Credencial" : "Credential", href: cert.href }} pendingTitle={ui.pendingTitle} />
+                          )}
+                        </p>
+                      )
+                    )}
                   </li>
                 ))}
               </ul>
@@ -452,9 +496,11 @@ export function Portfolio({ c }: { c: Content }) {
               GitHub <Arrow />
             </a>
           </div>
-          <p className="mt-4">
-            <OutLink link={c.contact.cvOther} pendingTitle={ui.pendingTitle} />
-          </p>
+          {visibleLinks([c.contact.cvOther]).length > 0 && (
+            <p className="mt-4">
+              <OutLink link={c.contact.cvOther} pendingTitle={ui.pendingTitle} />
+            </p>
+          )}
         </Section>
       </main>
 

@@ -10,3 +10,20 @@ export const LINKS = {
 
 /** Marca de dato faltante. Búscalo con: grep -rn "PENDIENTE" src */
 export const PENDING = "[PENDIENTE]";
+
+/**
+ * false: el sitio oculta todo lo pendiente (enlaces sin URL, métricas y textos [PENDIENTE…]).
+ * true: lo muestra resaltado, útil mientras completas los datos.
+ */
+export const SHOW_PENDING = false;
+
+const PENDING_FRAGMENT = /\s*\[PENDIENTE[^\]]*\]/g;
+
+/** Texto sin las marcas pendientes (vacío si solo era una marca). */
+export function withoutPending(text: string) {
+  return text.replace(PENDING_FRAGMENT, "").trim();
+}
+
+export function isPending(text: string | null | undefined) {
+  return text == null || withoutPending(text) === "";
+}
