@@ -1,4 +1,4 @@
-import { PENDING } from "@/lib/site";
+import { LINKS, PENDING } from "@/lib/site";
 import type { Content } from "./types";
 
 export const en: Content = {
@@ -190,9 +190,10 @@ export const en: Content = {
         title: "Air cargo package routing",
         problem: "Deciding which flights each package should take when there are many possible combinations between airports.",
         solution:
-          "Ant colony optimization (ACO) metaheuristic that plans each package's route across flights, with a Spring Boot back end.",
-        stack: ["Java", "Spring Boot"],
-        role: "I implemented the ant colony algorithm and built the back end.",
+          "Ant colony optimization (ACO) in Java that assigns each shipment to a sequence of flights, respecting dispatch time, delivery deadline, flight and warehouse capacity, and time zones. It runs in a Spring Boot back end with SQL, and a React front end with Leaflet shows shipments on a map.",
+        stack: ["Java", "Spring Boot", "SQL", "React", "Leaflet", "Material UI"],
+        role:
+          "Team of 5 and top contributor (78 commits). I implemented the ACO (40 ants, 40 iterations, pheromone evaporation) and the back-end APIs.",
         result: PENDING,
         links: [{ label: "Repository", href: null }],
       },
@@ -282,7 +283,7 @@ export const en: Content = {
     certsTitle: "Certifications",
     certs: [
       { name: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", href: null },
-      { name: "Scrum Fundamentals", issuer: PENDING, href: null },
+      { name: "Scrum Fundamentals Certified (SFC)", issuer: "SCRUMstudy · 2025", href: LINKS.scrumCert },
       { name: "Alteryx Foundation", issuer: "Alteryx", href: null },
     ],
     activitiesTitle: "Activities",
@@ -296,7 +297,7 @@ export const en: Content = {
     title: "Contact",
     text: "Hiring for an ML or AI Engineer role, or working on a project where a model has to reach production? Let's talk.",
     email: "Send an email",
-    cv: "Download CV (PDF, Spanish)",
-    cvOther: { label: "CV in English", href: null },
+    cv: "Download CV (PDF)",
+    cvOther: { label: "CV in Spanish (PDF)", href: LINKS.cvEs },
   },
 };

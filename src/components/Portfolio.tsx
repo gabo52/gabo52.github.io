@@ -145,6 +145,7 @@ export function Portfolio({ c }: { c: Content }) {
   const isEs = c.locale === "es";
   const otherHref = isEs ? "/en/" : "/";
   const otherLang = isEs ? "en" : "es";
+  const cvHref = isEs ? LINKS.cvEs : LINKS.cvEn;
   const ui = c.ui;
   const nav = [
     ["research", ui.nav.research],
@@ -232,7 +233,7 @@ export function Portfolio({ c }: { c: Content }) {
                   {c.hero.ctaPrimary}
                 </a>
                 <a
-                  href={LINKS.cvEs}
+                  href={cvHref}
                   download
                   className="inline-flex h-11 items-center gap-2 rounded-md border border-line bg-surface px-5 text-sm font-medium transition-colors hover:border-accent"
                 >
@@ -483,7 +484,7 @@ export function Portfolio({ c }: { c: Content }) {
           </a>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={LINKS.cvEs}
+              href={cvHref}
               download
               className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
             >

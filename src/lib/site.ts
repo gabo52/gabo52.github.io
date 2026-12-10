@@ -6,6 +6,8 @@ export const LINKS = {
   linkedin: "https://linkedin.com/in/gabrielduranr",
   github: "https://github.com/gabo52",
   cvEs: "/cv/CV_Gabriel_Duran_2026.pdf",
+  cvEn: "/cv/CV_Gabriel_Duran_2026_English.pdf",
+  scrumCert: "/certs/Scrum_Fundamentals_Certified_1070013.pdf",
 } as const;
 
 /** Marca de dato faltante. Búscalo con: grep -rn "PENDIENTE" src */

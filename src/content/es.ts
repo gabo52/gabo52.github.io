@@ -1,4 +1,4 @@
-import { PENDING } from "@/lib/site";
+import { LINKS, PENDING } from "@/lib/site";
 import type { Content } from "./types";
 
 export const es: Content = {
@@ -192,9 +192,10 @@ export const es: Content = {
         problem:
           "Decidir en qué vuelos viaja cada paquete cuando hay muchas combinaciones posibles entre aeropuertos.",
         solution:
-          "Algoritmo metaheurístico de colonia de hormigas (ACO) que planifica la ruta de cada paquete entre vuelos, con un backend en Spring Boot.",
-        stack: ["Java", "Spring Boot"],
-        role: "Implementé el algoritmo de colonia de hormigas y desarrollé el backend.",
+          "Algoritmo de colonia de hormigas (ACO) en Java que asigna cada envío a una secuencia de vuelos. Respeta la hora de despacho, el plazo de entrega, la capacidad de los vuelos y de los almacenes, y los husos horarios. Corre en un backend Spring Boot con SQL, y un frontend en React con Leaflet muestra los envíos en un mapa.",
+        stack: ["Java", "Spring Boot", "SQL", "React", "Leaflet", "Material UI"],
+        role:
+          "Equipo de 5 y el contribuidor con más commits (78). Implementé el ACO (40 hormigas, 40 iteraciones, evaporación de feromonas) y las APIs del backend.",
         result: PENDING,
         links: [{ label: "Repositorio", href: null }],
       },
@@ -284,7 +285,7 @@ export const es: Content = {
     certsTitle: "Certificaciones",
     certs: [
       { name: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", href: null },
-      { name: "Scrum Fundamentals", issuer: PENDING, href: null },
+      { name: "Scrum Fundamentals Certified (SFC)", issuer: "SCRUMstudy · 2025", href: LINKS.scrumCert },
       { name: "Alteryx Foundation", issuer: "Alteryx", href: null },
     ],
     activitiesTitle: "Actividades",
@@ -299,6 +300,6 @@ export const es: Content = {
     text: "¿Tienes un rol de ML o AI Engineer, o un proyecto donde un modelo tenga que llegar a producción? Escríbeme.",
     email: "Escribir un email",
     cv: "Descargar CV (PDF, español)",
-    cvOther: { label: "CV en inglés", href: null },
+    cvOther: { label: "CV en inglés (PDF)", href: LINKS.cvEn },
   },
 };
