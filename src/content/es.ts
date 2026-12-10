@@ -125,11 +125,12 @@ export const es: Content = {
         problem:
           "Preparar tarjetas de estudio de medicina a partir de libros toma tiempo, y un LLM sin fuentes puede inventar respuestas.",
         solution:
-          "Aplicación web de chat (Next.js + Flask) que genera flashcards sobre un tema. Usa RAG sobre los libros de medicina en inglés del dataset MedQA: los fragmentos se indexan con embeddings BioBERT en una base vectorial, y Llama 2 vía Ollama (LangChain) escribe las tarjetas con el contexto recuperado.",
-        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "Next.js"],
+          "Aplicación web de chat (Next.js + Flask) que, a partir de una enfermedad, genera 5 flashcards de pregunta y respuesta: fisiopatología, etiología, presentación clínica, diagnóstico y tratamiento. Usa RAG con LangChain sobre los libros de medicina en inglés de MedQA: recupera los 5 fragmentos más parecidos de una base vectorial y un LLM local vía Ollama, con temperatura baja para limitar alucinaciones, escribe las tarjetas. Comparamos dos embeddings biomédicos (BioBERT y S-BioMed-RoBERTa) y dos LLMs (Llama 2 y Phi-3.5).",
+        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "S-BioMed-RoBERTa", "Next.js"],
         role:
-          "Equipo de 5. Preparé el corpus: dividí los libros de MedQA en fragmentos y armé la base vectorial con embeddings. También hice los notebooks de experimentos que comparan embeddings (BioBERT y biomédico) y LLMs (Llama 2 y Phi-3.5), y el preprocesamiento de MedQuAD.",
-        result: "Prototipo funcional en 2025. [PENDIENTE: evaluación de calidad de las tarjetas]",
+          "Equipo de 5 y primer autor del informe. Dividí los libros de MedQA en fragmentos para la base vectorial, organicé los notebooks de experimentos y de preprocesamiento de MedQuAD, y documenté el README.",
+        result:
+          "Funcionó desplegado en local. En una evaluación clínica de 1 a 5 sobre 5 enfermedades, Llama 2 + S-BioMed-RoBERTa obtuvo el mejor promedio (4,6/5) y Phi-3.5, entre 3,4 y 3,6. Llama 2 también respondió más rápido (19,4 s por tema frente a 22,8–24,0 s). La evaluación detectó un tratamiento de gastritis incorrecto, y que Llama 2 + BioBERT tendía a seguir guías clínicas de EE. UU.",
         links: [{ label: "Repositorio", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
       },
       {

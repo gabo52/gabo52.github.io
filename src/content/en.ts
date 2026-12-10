@@ -125,11 +125,12 @@ export const en: Content = {
         problem:
           "Turning medical textbooks into study cards takes time, and an LLM without sources can make answers up.",
         solution:
-          "Chat web app (Next.js + Flask) that generates flashcards on a topic. It uses RAG over the English medical textbooks from the MedQA dataset: passages are indexed with BioBERT embeddings in a vector store, and Llama 2 through Ollama (LangChain) writes the cards from the retrieved context.",
-        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "Next.js"],
+          "Chat web app (Next.js + Flask) that takes a disease and generates 5 Q&A flashcards: pathophysiology, etiology, clinical presentation, diagnosis and treatment. It uses RAG with LangChain over the English medical textbooks from MedQA: it retrieves the 5 most similar passages from a vector store, and a local LLM through Ollama, with low temperature to limit hallucinations, writes the cards. We compared two biomedical embeddings (BioBERT and S-BioMed-RoBERTa) and two LLMs (Llama 2 and Phi-3.5).",
+        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "S-BioMed-RoBERTa", "Next.js"],
         role:
-          "Team of 5. I prepared the corpus: chunked the MedQA textbooks and built the vector store with embeddings. I also wrote the experiment notebooks comparing embeddings (BioBERT and biomedical) and LLMs (Llama 2 and Phi-3.5), and the MedQuAD preprocessing.",
-        result: "Working prototype in 2025. [PENDIENTE: card quality evaluation]",
+          "Team of 5 and first author of the report. I chunked the MedQA textbooks for the vector store, organized the experiment and MedQuAD preprocessing notebooks, and documented the README.",
+        result:
+          "Deployed and working locally. In a 1-to-5 clinical evaluation over 5 diseases, Llama 2 + S-BioMed-RoBERTa had the best average (4.6/5) and Phi-3.5 scored 3.4–3.6. Llama 2 was also faster (19.4 s per topic vs. 22.8–24.0 s). The evaluation found an incorrect gastritis treatment, and that Llama 2 + BioBERT tended to follow U.S. clinical guidelines.",
         links: [{ label: "Repository", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
       },
       {
