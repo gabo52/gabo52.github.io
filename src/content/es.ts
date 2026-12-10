@@ -128,7 +128,7 @@ export const es: Content = {
           "Aplicación web de chat (Next.js + Flask) que, a partir de una enfermedad, genera 5 flashcards de pregunta y respuesta: fisiopatología, etiología, presentación clínica, diagnóstico y tratamiento. Usa RAG con LangChain sobre los libros de medicina en inglés de MedQA: recupera los 5 fragmentos más parecidos de una base vectorial y un LLM local vía Ollama, con temperatura baja para limitar alucinaciones, escribe las tarjetas. Comparamos dos embeddings biomédicos (BioBERT y S-BioMed-RoBERTa) y dos LLMs (Llama 2 y Phi-3.5).",
         stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "S-BioMed-RoBERTa", "Next.js"],
         role:
-          "Equipo de 5 y primer autor del informe. Dividí los libros de MedQA en fragmentos para la base vectorial, organicé los notebooks de experimentos y de preprocesamiento de MedQuAD, y documenté el README.",
+          "Equipo de 5 y primer autor del informe. Dividí los libros de MedQA en fragmentos y creé la base vectorial con embeddings, organicé los notebooks de experimentos y de preprocesamiento de MedQuAD, y documenté el README.",
         result:
           "Funcionó desplegado en local. En una evaluación clínica de 1 a 5 sobre 5 enfermedades, Llama 2 + S-BioMed-RoBERTa obtuvo el mejor promedio (4,6/5) y Phi-3.5, entre 3,4 y 3,6. Llama 2 también respondió más rápido (19,4 s por tema frente a 22,8–24,0 s). La evaluación detectó un tratamiento de gastritis incorrecto, y que Llama 2 + BioBERT tendía a seguir guías clínicas de EE. UU.",
         links: [{ label: "Repositorio", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
