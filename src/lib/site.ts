@@ -8,6 +8,7 @@ export const LINKS = {
   cvEs: "/cv/CV_Gabriel_Duran_2026.pdf",
   cvEn: "/cv/CV_Gabriel_Duran_2026_English.pdf",
   scrumCert: "/certs/Scrum_Fundamentals_Certified_1070013.pdf",
+  awsBadge: "https://www.credly.com/badges/27444180-881a-44a1-9cfc-13461abb79be/public_url",
 } as const;
 
 /** Marca de dato faltante. Búscalo con: grep -rn "PENDIENTE" src */
