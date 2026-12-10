@@ -282,7 +282,7 @@ export const en: Content = {
     title: "Certifications & activities",
     certsTitle: "Certifications",
     certs: [
-      { name: "AWS Certified AI Practitioner", issuer: "Amazon Web Services", href: null },
+      { name: "AWS Certified AI Practitioner (AIF-C01)", issuer: "Amazon Web Services · 2026 · 811/1000", href: null },
       { name: "Scrum Fundamentals Certified (SFC)", issuer: "SCRUMstudy · 2025", href: LINKS.scrumCert },
       { name: "Alteryx Foundation", issuer: "Alteryx", href: null },
     ],
