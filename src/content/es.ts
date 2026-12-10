@@ -87,10 +87,7 @@ export const es: Content = {
         impact:
           "Elegí MobileNetV3 Small, y no el de mayor F1, porque su Grad-CAM se concentra en las líneas A (pulmón sano) y en las líneas B (pulmón enfermo), así que el personal de salud puede ver en qué se basa. Además es el más liviano de los 27 (1,1 M de parámetros, 5,6 MB), lo que importa en equipos de bajos recursos. Es un trabajo de investigación, no un dispositivo clínico validado.",
         stack: ["PyTorch", "torchvision", "OpenCV", "Grad-CAM", "Flask", "React"],
-        links: [
-          { label: "Repositorio de la app", href: null },
-          { label: "Tesis", href: null },
-        ],
+        links: [{ label: "Tesis", href: null }],
       },
       {
         id: "lus-segmentation",
@@ -103,14 +100,11 @@ export const es: Content = {
         approach:
           "Analicé videos de ultrasonido pulmonar para identificar y caracterizar esos artefactos. Entrené y comparé tres arquitecturas de segmentación multiclase con PyTorch Lightning, midiendo con torchmetrics.",
         models: ["U-Net", "Attention U-Net", "Multi Attention U-Net"],
-        metrics: [
-          { label: "Dice / IoU", value: PENDING },
-          { label: "Artefactos segmentados", value: PENDING },
-        ],
+        metrics: [],
         impact:
           "Una máscara muestra dónde está la evidencia en la imagen, no solo una etiqueta. Eso facilita que el personal de salud revise lo que el modelo detecta.",
         stack: ["PyTorch Lightning", "PyTorch", "segmentation_models_pytorch", "torchmetrics"],
-        links: [{ label: "Repositorio", href: null }],
+        links: [],
       },
     ],
   },

@@ -87,10 +87,7 @@ export const en: Content = {
         impact:
           "I chose MobileNetV3 Small, not the model with the highest F1, because its Grad-CAM focuses on A-lines (healthy lung) and B-lines (diseased lung), so health staff can see what the prediction is based on. It is also the lightest of the 27 (1.1M parameters, 5.6 MB), which matters on low-resource hardware. This is research work, not a validated clinical device.",
         stack: ["PyTorch", "torchvision", "OpenCV", "Grad-CAM", "Flask", "React"],
-        links: [
-          { label: "App repository", href: null },
-          { label: "Thesis", href: null },
-        ],
+        links: [{ label: "Thesis", href: null }],
       },
       {
         id: "lus-segmentation",
@@ -103,14 +100,11 @@ export const en: Content = {
         approach:
           "I analyzed lung ultrasound videos to identify and characterize those artifacts, then trained and compared three multi-class segmentation architectures with PyTorch Lightning, tracking metrics with torchmetrics.",
         models: ["U-Net", "Attention U-Net", "Multi Attention U-Net"],
-        metrics: [
-          { label: "Dice / IoU", value: PENDING },
-          { label: "Segmented artifacts", value: PENDING },
-        ],
+        metrics: [],
         impact:
           "A mask shows where the evidence is in the image, not just a label. That makes it easier for health staff to review what the model found.",
         stack: ["PyTorch Lightning", "PyTorch", "segmentation_models_pytorch", "torchmetrics"],
-        links: [{ label: "Repository", href: null }],
+        links: [],
       },
     ],
   },
