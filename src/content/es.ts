@@ -123,17 +123,14 @@ export const es: Content = {
         kind: "LLM · RAG",
         title: "Generador de flashcards médicas con RAG",
         problem:
-          "Preparar tarjetas de estudio de medicina a partir de libros y apuntes toma tiempo, y un LLM sin fuentes puede inventar respuestas.",
+          "Preparar tarjetas de estudio de medicina a partir de libros toma tiempo, y un LLM sin fuentes puede inventar respuestas.",
         solution:
-          "Para cada área clínica, el backend hace una búsqueda híbrida (BM25 + embeddings + reranker) sobre libros de medicina y una llamada a Llama 3.1 8B con Ollama, con salida estructurada mediante JSON Schema y reintento. Cada tarjeta trae sus fuentes (libro y fragmento) y un puntaje de soporte. Soporta tarjetas de pregunta y respuesta, cloze y opción múltiple, y se exportan a Anki.",
-        stack: ["Python", "Flask", "Ollama", "Llama 3.1", "RAG", "pytest", "Next.js"],
+          "Aplicación web de chat (Next.js + Flask) que genera flashcards sobre un tema. Usa RAG sobre los libros de medicina en inglés del dataset MedQA: los fragmentos se indexan con embeddings BioBERT en una base vectorial, y Llama 2 vía Ollama (LangChain) escribe las tarjetas con el contexto recuperado.",
+        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "Next.js"],
         role:
-          "Equipo de 5. Rehice el backend RAG en un pull request integrado a main: recuperación por área, salida JSON validada, fuentes, puntaje de soporte, errores HTTP claros (400/422/503) y 110 tests con pytest que no necesitan el LLM.",
-        result: "Integrado en octubre de 2026. [PENDIENTE: evaluación de calidad de las tarjetas]",
-        links: [
-          { label: "Repositorio", href: "https://github.com/a20190202/PLN_Medical_Flashcard" },
-          { label: "Pull request", href: "https://github.com/a20190202/PLN_Medical_Flashcard/pull/4" },
-        ],
+          "Equipo de 5. Preparé el corpus: dividí los libros de MedQA en fragmentos y armé la base vectorial con embeddings. También hice los notebooks de experimentos que comparan embeddings (BioBERT y biomédico) y LLMs (Llama 2 y Phi-3.5), y el preprocesamiento de MedQuAD.",
+        result: "Prototipo funcional en 2025. [PENDIENTE: evaluación de calidad de las tarjetas]",
+        links: [{ label: "Repositorio", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
       },
       {
         id: "video-frame-classifier",
@@ -270,7 +267,7 @@ export const es: Content = {
       },
       {
         name: "LLMs y NLP",
-        items: ["RAG", "Ollama", "Hugging Face Transformers", "BM25 + embeddings"],
+        items: ["RAG", "LangChain", "Ollama", "Hugging Face Transformers"],
       },
       { name: "Lenguajes", items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++", "C#"] },
       {

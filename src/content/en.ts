@@ -123,17 +123,14 @@ export const en: Content = {
         kind: "LLM · RAG",
         title: "Medical flashcard generator with RAG",
         problem:
-          "Turning medical textbooks and notes into study cards takes time, and an LLM without sources can make answers up.",
+          "Turning medical textbooks into study cards takes time, and an LLM without sources can make answers up.",
         solution:
-          "For each clinical area, the back end runs a hybrid search (BM25 + embeddings + reranker) over medical textbooks and calls Llama 3.1 8B through Ollama, with structured output via JSON Schema and retries. Every card carries its sources (book and passage) and a support score. It supports Q&A, cloze and multiple-choice cards, with export to Anki.",
-        stack: ["Python", "Flask", "Ollama", "Llama 3.1", "RAG", "pytest", "Next.js"],
+          "Chat web app (Next.js + Flask) that generates flashcards on a topic. It uses RAG over the English medical textbooks from the MedQA dataset: passages are indexed with BioBERT embeddings in a vector store, and Llama 2 through Ollama (LangChain) writes the cards from the retrieved context.",
+        stack: ["Python", "LangChain", "Ollama", "Llama 2", "Phi-3.5", "BioBERT", "Next.js"],
         role:
-          "Team of 5. I rebuilt the RAG back end in a pull request merged into main: per-area retrieval, validated JSON output, sources, support score, clear HTTP errors (400/422/503) and 110 pytest tests that run without the LLM.",
-        result: "Merged in October 2026. [PENDIENTE: card quality evaluation]",
-        links: [
-          { label: "Repository", href: "https://github.com/a20190202/PLN_Medical_Flashcard" },
-          { label: "Pull request", href: "https://github.com/a20190202/PLN_Medical_Flashcard/pull/4" },
-        ],
+          "Team of 5. I prepared the corpus: chunked the MedQA textbooks and built the vector store with embeddings. I also wrote the experiment notebooks comparing embeddings (BioBERT and biomedical) and LLMs (Llama 2 and Phi-3.5), and the MedQuAD preprocessing.",
+        result: "Working prototype in 2025. [PENDIENTE: card quality evaluation]",
+        links: [{ label: "Repository", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
       },
       {
         id: "video-frame-classifier",
@@ -268,7 +265,7 @@ export const en: Content = {
       },
       {
         name: "LLMs & NLP",
-        items: ["RAG", "Ollama", "Hugging Face Transformers", "BM25 + embeddings"],
+        items: ["RAG", "LangChain", "Ollama", "Hugging Face Transformers"],
       },
       { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++", "C#"] },
       {
