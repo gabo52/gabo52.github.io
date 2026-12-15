@@ -206,7 +206,7 @@ export const en: Content = {
           "Layered Java back end (models, controllers and MySQL access) exposed through JAX-WS web services, consumed by a C# desktop client (Windows Forms). It includes a shopping cart, orders with status tracking, 1-to-5 reviews, filtered search, promotions and JasperSoft reports.",
         stack: ["Java", "JAX-WS", "MySQL", "C#", "Windows Forms", "JasperSoft"],
         role:
-          "Team of 5. I was a full stack developer and the top contributor (175 commits). I built the shopping cart, order registration and listing, reviews, and the products-per-seller report.",
+          "Team of 5. I led the project as a full stack developer and was the top contributor (175 commits). I built the shopping cart, order registration and listing, reviews, and the products-per-seller report.",
         result: "Delivered in the 2023-1 term of the Programming Languages 2 course.",
         links: [{ label: "GitHub", href: LINKS.github }],
       },

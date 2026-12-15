@@ -208,7 +208,7 @@ export const es: Content = {
           "Backend en Java por capas (modelos, controladores y acceso a MySQL) expuesto con servicios web JAX-WS, y un cliente de escritorio en C# (Windows Forms) que los consume. Incluye carrito de compras, pedidos con seguimiento de estados, reseñas de 1 a 5, búsqueda con filtros, promociones y reportes con JasperSoft.",
         stack: ["Java", "JAX-WS", "MySQL", "C#", "Windows Forms", "JasperSoft"],
         role:
-          "Equipo de 5. Fui desarrollador full stack y el contribuidor con más commits (175). Desarrollé el carrito de compras, el registro y listado de pedidos, las reseñas y el reporte de productos por vendedor.",
+          "Equipo de 5. Lideré el proyecto como desarrollador full stack y fui el contribuidor con más commits (175). Desarrollé el carrito de compras, el registro y listado de pedidos, las reseñas y el reporte de productos por vendedor.",
         result: "Entregado en el ciclo 2023-1 del curso de Lenguaje de Programación 2.",
         links: [{ label: "GitHub", href: LINKS.github }],
       },
