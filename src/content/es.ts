@@ -31,6 +31,7 @@ export const es: Content = {
     result: "Resultado",
     education: "Formación",
     moreOnGithub: "También en GitHub",
+    projectGroups: { ai: "IA y machine learning", software: "Ingeniería de software" },
     pendingTitle: "Dato pendiente de completar",
     footer: "Hecho con Next.js y publicado en GitHub Pages.",
   },
@@ -114,6 +115,7 @@ export const es: Content = {
     items: [
       {
         id: "medical-flashcards-rag",
+        group: "ai",
         kind: "LLM · RAG",
         title: "Generador de flashcards médicas con RAG",
         problem:
@@ -129,6 +131,7 @@ export const es: Content = {
       },
       {
         id: "video-frame-classifier",
+        group: "ai",
         kind: "Herramienta de datos · ML",
         title: "Video Frame Classifier",
         problem:
@@ -145,6 +148,7 @@ export const es: Content = {
       },
       {
         id: "pap-smear-analyzer",
+        group: "ai",
         kind: "Visión por computadora · Prototipo",
         title: "Pap Smear Analyzer",
         problem:
@@ -162,6 +166,7 @@ export const es: Content = {
       },
       {
         id: "sentiment-cms",
+        group: "ai",
         kind: "Full stack · NLP",
         title: "Villaizan CMS con análisis de sentimientos",
         problem:
@@ -179,6 +184,7 @@ export const es: Content = {
       },
       {
         id: "project-management-platform",
+        group: "software",
         kind: "Full stack · Backend y base de datos",
         title: "Plataforma de gestión de proyectos de software",
         problem:
@@ -193,6 +199,7 @@ export const es: Content = {
       },
       {
         id: "ecommerce-sales-system",
+        group: "software",
         kind: "Full stack · Java y C#",
         title: "Sistema de gestión de ventas e-commerce",
         problem:
@@ -207,6 +214,7 @@ export const es: Content = {
       },
       {
         id: "ant-colony-routing",
+        group: "software",
         kind: "Optimización · Backend",
         title: "Enrutamiento de paquetes para envíos aéreos",
         problem:

@@ -1,9 +1,31 @@
 import type { ReactNode } from "react";
-import type { Content, LinkItem } from "@/content/types";
+import type { Content, LinkItem, Project, ProjectGroup } from "@/content/types";
 import { isPending, LINKS, PENDING, SHOW_PENDING, SITE_URL } from "@/lib/site";
 import { HeroFigure } from "./HeroFigure";
 import { LangSwitch, ThemeToggle } from "./HeaderControls";
 import { PendingChip, Txt } from "./Pending";
+
+/* ---------- orden de proyectos ---------- */
+
+const PROJECT_GROUPS: ProjectGroup[] = ["ai", "software"];
+
+/** Orden de aparición: primero lo más relevante para un puesto de ML. */
+const PROJECT_ORDER = [
+  "medical-flashcards-rag",
+  "sentiment-cms",
+  "pap-smear-analyzer",
+  "video-frame-classifier",
+  "ant-colony-routing",
+  "project-management-platform",
+  "ecommerce-sales-system",
+];
+
+const sortProjects = (items: Project[]) =>
+  [...items].sort((a, b) => {
+    const ia = PROJECT_ORDER.indexOf(a.id);
+    const ib = PROJECT_ORDER.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
 
 /* ---------- filtros de datos pendientes ---------- */
 
@@ -306,8 +328,15 @@ export function Portfolio({ c }: { c: Content }) {
 
         {/* ---------- Proyectos ---------- */}
         <Section id="projects" index="02" title={c.projects.title} intro={c.projects.intro}>
+          <div className="space-y-12">
+          {PROJECT_GROUPS.map((group) => (
+          <div key={group}>
+          <h3 className="mb-4 flex items-center gap-3 font-mono text-xs tracking-widest text-faint uppercase">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+            {ui.projectGroups[group]}
+          </h3>
           <div className="grid gap-6 xl:grid-cols-2">
-            {c.projects.items.map((p) => (
+            {sortProjects(c.projects.items.filter((p) => p.group === group)).map((p) => (
               <article key={p.id} aria-labelledby={`${p.id}-t`} className="flex flex-col rounded-lg border border-line bg-surface p-5 sm:p-6">
                 <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{p.kind}</p>
                 <h3 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
@@ -338,6 +367,9 @@ export function Portfolio({ c }: { c: Content }) {
                 <LinkRow links={p.links} pendingTitle={ui.pendingTitle} />
               </article>
             ))}
+          </div>
+          </div>
+          ))}
           </div>
 
           <div className="mt-10">

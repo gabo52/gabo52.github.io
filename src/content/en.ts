@@ -31,6 +31,7 @@ export const en: Content = {
     result: "Outcome",
     education: "Education",
     moreOnGithub: "Also on GitHub",
+    projectGroups: { ai: "AI & machine learning", software: "Software engineering" },
     pendingTitle: "Missing data, to be completed",
     footer: "Built with Next.js and hosted on GitHub Pages.",
   },
@@ -114,6 +115,7 @@ export const en: Content = {
     items: [
       {
         id: "medical-flashcards-rag",
+        group: "ai",
         kind: "LLM · RAG",
         title: "Medical flashcard generator with RAG",
         problem:
@@ -129,6 +131,7 @@ export const en: Content = {
       },
       {
         id: "video-frame-classifier",
+        group: "ai",
         kind: "Data tooling · ML",
         title: "Video Frame Classifier",
         problem:
@@ -145,6 +148,7 @@ export const en: Content = {
       },
       {
         id: "pap-smear-analyzer",
+        group: "ai",
         kind: "Computer vision · Prototype",
         title: "Pap Smear Analyzer",
         problem: "Reviewing Pap smear cytology images means locating and counting cells by hand.",
@@ -161,6 +165,7 @@ export const en: Content = {
       },
       {
         id: "sentiment-cms",
+        group: "ai",
         kind: "Full stack · NLP",
         title: "Villaizan CMS with sentiment analysis",
         problem:
@@ -178,6 +183,7 @@ export const en: Content = {
       },
       {
         id: "project-management-platform",
+        group: "software",
         kind: "Full stack · Back end & database",
         title: "Software project management platform",
         problem:
@@ -192,6 +198,7 @@ export const en: Content = {
       },
       {
         id: "ecommerce-sales-system",
+        group: "software",
         kind: "Full stack · Java & C#",
         title: "E-commerce sales management system",
         problem: "An online store needs to manage customers, sellers, products and orders end to end.",
@@ -205,6 +212,7 @@ export const en: Content = {
       },
       {
         id: "ant-colony-routing",
+        group: "software",
         kind: "Optimization · Back end",
         title: "Air cargo package routing",
         problem: "Deciding which flights each package should take when there are many possible combinations between airports.",

@@ -22,8 +22,11 @@ export type Research = {
   links: LinkItem[];
 };
 
+export type ProjectGroup = "ai" | "software";
+
 export type Project = {
   id: string;
+  group: ProjectGroup;
   kind: string;
   title: string;
   problem: string;
@@ -62,6 +65,7 @@ export type Content = {
     result: string;
     education: string;
     moreOnGithub: string;
+    projectGroups: Record<ProjectGroup, string>;
     pendingTitle: string;
     footer: string;
   };
