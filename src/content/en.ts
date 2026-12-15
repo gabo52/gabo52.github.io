@@ -30,7 +30,7 @@ export const en: Content = {
     role: "My role",
     result: "Outcome",
     education: "Education",
-    moreOnGithub: "Also on GitHub",
+    details: "See details",
     projectGroups: { ai: "AI & machine learning", software: "Software engineering" },
     pendingTitle: "Missing data, to be completed",
     footer: "Built with Next.js and hosted on GitHub Pages.",
@@ -48,9 +48,8 @@ export const en: Content = {
   about: {
     title: "About me",
     paragraphs: [
-      "I hold a B.S. in Computer Engineering from PUCP (Pontifical Catholic University of Peru). My thesis trains deep learning models that tell healthy from diseased lungs in ultrasound images, aimed at rural areas where a specialist is not always nearby.",
-      "I enjoy the whole problem: preparing the data, training and comparing models, then putting them behind an API and a user interface. At PwC I automated processes with bots and web scraping, and as a teaching assistant at PUCP I support courses in Machine Learning, Deep Learning and NLP.",
-      "I'm looking for my first ML / AI Engineer role, on a team where models make it to production.",
+      "I hold a B.S. in Computer Engineering from PUCP. I train deep learning models for healthcare, like my thesis on lung ultrasound for rural areas, and take them all the way to an API and an interface people can use.",
+      "I automated processes with AI at PwC and I'm a teaching assistant for Machine Learning, Deep Learning and NLP at PUCP. I'm looking for my first ML / AI Engineer role.",
     ],
   },
   research: {
@@ -64,6 +63,7 @@ export const en: Content = {
         title: "Lung ultrasound classification for rural areas",
         period: "2024 – 2026",
         lab: "Digital Signal Processing Lab & Artificial Intelligence Lab, PUCP",
+        summary: "I trained and compared 27 pretrained PyTorch models to tell healthy from diseased lungs in ultrasound from rural Peru. I picked MobileNetV3 Small for its interpretable Grad-CAM and small size, and deployed it in an offline app (React + Flask).",
         problem:
           "Lung ultrasound is portable and low-cost, but reading it takes expertise that is scarce in rural areas. The question: can a model help tell healthy from diseased lungs?",
         approach:
@@ -96,6 +96,7 @@ export const en: Content = {
         title: "Artifact segmentation in lung ultrasound",
         period: "2025",
         lab: "Digital Signal Processing Lab, PUCP",
+        summary: "I trained and compared three multi-class segmentation architectures with PyTorch Lightning to locate artifacts such as the pleural line and A- and B-lines in lung ultrasound videos.",
         problem:
           "In lung ultrasound, diagnosis relies on artifacts in the video such as the pleural line, A-lines and B-lines. Locating them automatically makes a model's output easier to interpret.",
         approach:
@@ -118,6 +119,8 @@ export const en: Content = {
         group: "ai",
         kind: "LLM · RAG",
         title: "Medical flashcard generator with RAG",
+        summary: "Chat app that generates medical flashcards with RAG over the MedQA textbooks, comparing biomedical embeddings and local LLMs.",
+        highlight: "4.6/5 in a clinical evaluation (Llama 2 + S-BioMed-RoBERTa)",
         problem:
           "Turning medical textbooks into study cards takes time, and an LLM without sources can make answers up.",
         solution:
@@ -134,6 +137,7 @@ export const en: Content = {
         group: "ai",
         kind: "Data tooling · ML",
         title: "Video Frame Classifier",
+        summary: "Web tool to label video frames with keyboard shortcuts and export the labels to CSV to build datasets.",
         problem:
           "Building a dataset from videos means reviewing and labeling frames one by one, which is slow and error-prone.",
         solution:
@@ -151,6 +155,8 @@ export const en: Content = {
         group: "ai",
         kind: "Computer vision · Prototype",
         title: "Pap Smear Analyzer",
+        summary: "Web prototype that runs YOLOv8 object detection on cytology images and returns the annotated image with per-class counts.",
+        highlight: "End-to-end prototype: UI, API and model",
         problem: "Reviewing Pap smear cytology images means locating and counting cells by hand.",
         solution:
           "Web prototype: upload and crop an image, a Flask service runs a YOLOv8 detector (Ultralytics + OpenCV) and returns the annotated image with per-class counts and average confidence. Analyses are kept in a history.",
@@ -168,6 +174,8 @@ export const en: Content = {
         group: "ai",
         kind: "Full stack · NLP",
         title: "Villaizan CMS with sentiment analysis",
+        summary: "Full stack CMS with a sentiment analysis service (multilingual BERT) deployed on AWS and an opinion dashboard.",
+        highlight: "Scrum Master with Jira · top contributor (121 commits)",
         problem:
           "Managing an ice cream shop's content and automatically understanding the tone of its customers' comments.",
         solution:
@@ -186,6 +194,8 @@ export const en: Content = {
         group: "software",
         kind: "Full stack · Back end & database",
         title: "Software project management platform",
+        summary: "Web app to manage software projects: project charter, WBS, schedule, backlog, budget and risks.",
+        highlight: "Back-end & database lead · team of 9 · 125 commits",
         problem:
           "A software team needs its project management artifacts in one place: project charter, WBS, schedule, backlog, budget and risks.",
         solution:
@@ -201,6 +211,8 @@ export const en: Content = {
         group: "software",
         kind: "Full stack · Java & C#",
         title: "E-commerce sales management system",
+        summary: "Sales system with cart, tracked orders, reviews and reports: Java back end with web services and a C# desktop client.",
+        highlight: "Project lead · full stack · team of 5 · 175 commits",
         problem: "An online store needs to manage customers, sellers, products and orders end to end.",
         solution:
           "Layered Java back end (models, controllers and MySQL access) exposed through JAX-WS web services, consumed by a C# desktop client (Windows Forms). It includes a shopping cart, orders with status tracking, 1-to-5 reviews, filtered search, promotions and JasperSoft reports.",
@@ -215,6 +227,8 @@ export const en: Content = {
         group: "software",
         kind: "Optimization · Back end",
         title: "Air cargo package routing",
+        summary: "Ant colony algorithm in Java that assigns shipments to flights while respecting deadlines, capacity and time zones.",
+        highlight: "Implemented the ACO · team of 5 · top contributor (78 commits)",
         problem: "Deciding which flights each package should take when there are many possible combinations between airports.",
         solution:
           "Ant colony optimization (ACO) in Java that assigns each shipment to a sequence of flights, respecting dispatch time, delivery deadline, flight and warehouse capacity, and time zones. It runs in a Spring Boot back end with SQL, and a React front end with Leaflet shows shipments on a map.",
@@ -272,20 +286,6 @@ export const en: Content = {
       ],
     },
   },
-  more: [
-    {
-      name: "LenguajeDeProgramacion1",
-      href: "https://github.com/gabo52/LenguajeDeProgramacion1",
-      lang: "C++",
-      desc: "Solutions to course assessments, open to pull requests from other students. 15 stars.",
-    },
-    {
-      name: "OAC",
-      href: "https://github.com/gabo52/OAC",
-      lang: "C · Assembly",
-      desc: "Computer Organization & Architecture: inner product and image contrast stretching in x86 assembly with SIMD.",
-    },
-  ],
   skills: {
     title: "Skills",
     groups: [

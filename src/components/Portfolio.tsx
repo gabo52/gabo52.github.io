@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
-import type { Content, LinkItem, Project, ProjectGroup } from "@/content/types";
+import type { Content, LinkItem, Project } from "@/content/types";
 import { isPending, LINKS, PENDING, SHOW_PENDING, SITE_URL } from "@/lib/site";
 import { HeroFigure } from "./HeroFigure";
 import { LangSwitch, ThemeToggle } from "./HeaderControls";
 import { PendingChip, Txt } from "./Pending";
 
 /* ---------- orden de proyectos ---------- */
-
-const PROJECT_GROUPS: ProjectGroup[] = ["ai", "software"];
 
 /** Orden de aparición: primero lo más relevante para un puesto de ML. */
 const PROJECT_ORDER = [
@@ -129,6 +127,53 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       <dt className="pt-0.5 font-mono text-[11px] tracking-widest text-faint uppercase">{label}</dt>
       <dd className="text-[0.95rem] leading-relaxed text-ink/90">{children}</dd>
     </div>
+  );
+}
+
+/** Desplegable nativo: el texto sigue en el HTML (lectores de pantalla y buscadores) pero no satura la vista. */
+function Details({ label, compact = false, children }: { label: string; compact?: boolean; children: ReactNode }) {
+  return (
+    <details className={`group ${compact ? "mt-2" : "mt-5"}`}>
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm font-mono text-xs text-muted transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+        <svg viewBox="0 0 12 12" className="size-3 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+          <path d="M4.5 2.5l3.5 3.5-3.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {label}
+      </summary>
+      <div className="mt-4 border-l border-line pl-4">{children}</div>
+    </details>
+  );
+}
+
+function GroupTitle({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="mb-4 flex items-center gap-3 font-mono text-xs tracking-widest text-faint uppercase">
+      <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+      {children}
+    </h3>
+  );
+}
+
+function ProjectFields({ p, ui }: { p: Project; ui: Content["ui"] }) {
+  const rows = (
+    [
+      [ui.problem, p.problem],
+      [ui.solution, p.solution],
+      [ui.role, p.role],
+      [ui.result, p.result],
+    ] as const
+  ).filter(([, v]) => visibleText(v));
+  return (
+    <dl className="space-y-3 text-sm leading-relaxed">
+      {rows.map(([k, v]) => (
+        <div key={k}>
+          <dt className="font-mono text-[11px] tracking-widest text-faint uppercase">{k}</dt>
+          <dd className="mt-0.5 text-ink/90">
+            <Txt title={ui.pendingTitle}>{v}</Txt>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -288,7 +333,7 @@ export function Portfolio({ c }: { c: Content }) {
 
         {/* ---------- Investigación ---------- */}
         <Section id="research" index="01" title={c.research.title} intro={c.research.intro}>
-          <div className="space-y-8">
+          <div className="space-y-6">
             {c.research.items.map((r) => (
               <article key={r.id} aria-labelledby={`${r.id}-t`} className="rounded-lg border border-line bg-surface p-5 sm:p-7">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
@@ -302,23 +347,27 @@ export function Portfolio({ c }: { c: Content }) {
 
                 <MetricsGrid metrics={r.metrics} note={r.metricsNote} label={ui.metrics} pendingTitle={ui.pendingTitle} />
 
-                <dl className="mt-6 space-y-4">
-                  <Field label={ui.problem}>{r.problem}</Field>
-                  <Field label={ui.approach}>{r.approach}</Field>
-                  <Field label={ui.models}>
-                    <ul className="flex flex-wrap gap-1.5">
-                      {r.models.map((m) => (
-                        <li key={m} className="rounded-sm border border-accent/40 px-2 py-0.5 font-mono text-xs text-accent">
-                          <Txt title={ui.pendingTitle}>{m}</Txt>
-                        </li>
-                      ))}
-                    </ul>
-                  </Field>
-                  <Field label={ui.impact}>{r.impact}</Field>
-                  <Field label={ui.stack}>
-                    <Chips items={r.stack} label={ui.stack} />
-                  </Field>
-                </dl>
+                <p className="mt-5 max-w-prose text-[0.95rem] leading-relaxed text-ink/90">{r.summary}</p>
+                <div className="mt-4">
+                  <Chips items={r.stack} label={ui.stack} />
+                </div>
+
+                <Details label={ui.details}>
+                  <dl className="space-y-4">
+                    <Field label={ui.problem}>{r.problem}</Field>
+                    <Field label={ui.approach}>{r.approach}</Field>
+                    <Field label={ui.models}>
+                      <ul className="flex flex-wrap gap-1.5">
+                        {r.models.map((m) => (
+                          <li key={m} className="rounded-sm border border-accent/40 px-2 py-0.5 font-mono text-xs text-accent">
+                            <Txt title={ui.pendingTitle}>{m}</Txt>
+                          </li>
+                        ))}
+                      </ul>
+                    </Field>
+                    <Field label={ui.impact}>{r.impact}</Field>
+                  </dl>
+                </Details>
 
                 <LinkRow links={r.links} pendingTitle={ui.pendingTitle} />
               </article>
@@ -329,63 +378,62 @@ export function Portfolio({ c }: { c: Content }) {
         {/* ---------- Proyectos ---------- */}
         <Section id="projects" index="02" title={c.projects.title} intro={c.projects.intro}>
           <div className="space-y-12">
-          {PROJECT_GROUPS.map((group) => (
-          <div key={group}>
-          <h3 className="mb-4 flex items-center gap-3 font-mono text-xs tracking-widest text-faint uppercase">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {ui.projectGroups[group]}
-          </h3>
-          <div className="grid gap-6 xl:grid-cols-2">
-            {sortProjects(c.projects.items.filter((p) => p.group === group)).map((p) => (
-              <article key={p.id} aria-labelledby={`${p.id}-t`} className="flex flex-col rounded-lg border border-line bg-surface p-5 sm:p-6">
-                <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{p.kind}</p>
-                <h3 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
-                  {p.title}
-                </h3>
-                <dl className="mt-4 flex-1 space-y-3 text-sm leading-relaxed">
-                  {(
-                    [
-                      [ui.problem, p.problem],
-                      [ui.solution, p.solution],
-                      [ui.role, p.role],
-                      [ui.result, p.result],
-                    ] as const
-                  )
-                    .filter(([, v]) => visibleText(v))
-                    .map(([k, v]) => (
-                    <div key={k}>
-                      <dt className="font-mono text-[11px] tracking-widest text-faint uppercase">{k}</dt>
-                      <dd className="mt-0.5 text-ink/90">
-                        <Txt title={ui.pendingTitle}>{v}</Txt>
-                      </dd>
+            {/* IA y ML: tarjetas */}
+            <div>
+              <GroupTitle>{ui.projectGroups.ai}</GroupTitle>
+              <div className="grid gap-6 xl:grid-cols-2">
+                {sortProjects(c.projects.items.filter((p) => p.group === "ai")).map((p) => (
+                  <article key={p.id} aria-labelledby={`${p.id}-t`} className="flex flex-col rounded-lg border border-line bg-surface p-5 sm:p-6">
+                    <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{p.kind}</p>
+                    <h3 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
+                    {p.highlight && (
+                      <p className="mt-3 font-mono text-xs leading-relaxed text-accent">→ {p.highlight}</p>
+                    )}
+                    <div className="mt-4">
+                      <Chips items={p.stack} label={ui.stack} />
                     </div>
-                  ))}
-                </dl>
-                <div className="mt-5">
-                  <Chips items={p.stack} label={ui.stack} />
-                </div>
-                <LinkRow links={p.links} pendingTitle={ui.pendingTitle} />
-              </article>
-            ))}
-          </div>
-          </div>
-          ))}
-          </div>
+                    <Details label={ui.details}>
+                      <ProjectFields p={p} ui={ui} />
+                    </Details>
+                    <LinkRow links={p.links} pendingTitle={ui.pendingTitle} />
+                  </article>
+                ))}
+              </div>
+            </div>
 
-          <div className="mt-10">
-            <h3 className="font-mono text-xs tracking-widest text-faint uppercase">{ui.moreOnGithub}</h3>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {c.more.map((m) => (
-                <li key={m.name} className="grid gap-1 py-3 sm:grid-cols-[14rem_7rem_1fr] sm:gap-4">
-                  <a href={m.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-mono text-sm text-accent hover:underline">
-                    {m.name}
-                    <Arrow />
-                  </a>
-                  <span className="font-mono text-xs text-faint sm:pt-0.5">{m.lang}</span>
-                  <span className="text-sm text-muted">{m.desc}</span>
-                </li>
-              ))}
-            </ul>
+            {/* Ingeniería de software: lista compacta */}
+            <div>
+              <GroupTitle>{ui.projectGroups.software}</GroupTitle>
+              <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+                {sortProjects(c.projects.items.filter((p) => p.group === "software")).map((p) => {
+                  const links = visibleLinks(p.links);
+                  return (
+                    <li key={p.id} className="px-5 py-4 sm:px-6">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 id={`${p.id}-t`} className="font-semibold tracking-tight">
+                          {p.title}
+                        </h3>
+                        <span className="font-mono text-[11px] tracking-wide text-faint uppercase">{p.kind}</span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
+                      {p.highlight && <p className="mt-1.5 font-mono text-xs text-accent">→ {p.highlight}</p>}
+                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <Chips items={p.stack} label={ui.stack} />
+                        {links.map((l) => (
+                          <OutLink key={l.label} link={l} pendingTitle={ui.pendingTitle} />
+                        ))}
+                      </div>
+                      <Details label={ui.details} compact>
+                        <ProjectFields p={p} ui={ui} />
+                      </Details>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </Section>
 

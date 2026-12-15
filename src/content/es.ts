@@ -30,7 +30,7 @@ export const es: Content = {
     role: "Mi rol",
     result: "Resultado",
     education: "Formación",
-    moreOnGithub: "También en GitHub",
+    details: "Ver detalles",
     projectGroups: { ai: "IA y machine learning", software: "Ingeniería de software" },
     pendingTitle: "Dato pendiente de completar",
     footer: "Hecho con Next.js y publicado en GitHub Pages.",
@@ -48,9 +48,8 @@ export const es: Content = {
   about: {
     title: "Sobre mí",
     paragraphs: [
-      "Soy bachiller en Ingeniería Informática por la PUCP. En mi tesis entreno modelos de deep learning que distinguen pulmones sanos y enfermos en imágenes de ultrasonido, pensando en zonas rurales donde no siempre hay un especialista cerca.",
-      "Me gusta el problema completo: preparar los datos, entrenar y comparar modelos, y después ponerlos detrás de una API y una interfaz. En PwC automaticé procesos con bots y scraping, y como jefe de práctica en la PUCP acompaño cursos de Machine Learning, Deep Learning y NLP.",
-      "Busco mi primer rol como ML / AI Engineer, en un equipo donde los modelos lleguen a producción.",
+      "Soy bachiller en Ingeniería Informática por la PUCP. Entreno modelos de deep learning para salud, como el de mi tesis sobre ultrasonido pulmonar en zonas rurales, y los llevo hasta una API y una interfaz que se puedan usar.",
+      "Automaticé procesos con IA en PwC y soy jefe de práctica de Machine Learning, Deep Learning y NLP en la PUCP. Busco mi primer rol como ML / AI Engineer.",
     ],
   },
   research: {
@@ -64,6 +63,7 @@ export const es: Content = {
         title: "Clasificación de ultrasonido pulmonar para zonas rurales",
         period: "2024 – 2026",
         lab: "Lab. de Procesamiento de Señales Digitales y Lab. de Inteligencia Artificial, PUCP",
+        summary: "Entrené y comparé 27 modelos preentrenados en PyTorch para distinguir pulmones sanos y enfermos en ultrasonido de zonas rurales del Perú. Elegí MobileNetV3 Small por su Grad-CAM interpretable y su bajo peso, y lo desplegué en una app offline (React + Flask).",
         problem:
           "El ultrasonido pulmonar es portátil y de bajo costo, pero interpretarlo requiere experiencia que escasea en zonas rurales. La pregunta: ¿puede un modelo apoyar la distinción entre pulmones sanos y enfermos?",
         approach:
@@ -96,6 +96,7 @@ export const es: Content = {
         title: "Segmentación de artefactos en ultrasonido pulmonar",
         period: "2025",
         lab: "Lab. de Procesamiento de Señales Digitales, PUCP",
+        summary: "Entrené y comparé tres arquitecturas de segmentación multiclase con PyTorch Lightning para localizar artefactos como la línea pleural y las líneas A y B en videos de ultrasonido pulmonar.",
         problem:
           "En el ultrasonido pulmonar, el diagnóstico se apoya en artefactos del video como la línea pleural, las líneas A y las líneas B. Localizarlos automáticamente hace que el resultado de un modelo sea más fácil de interpretar.",
         approach:
@@ -118,6 +119,8 @@ export const es: Content = {
         group: "ai",
         kind: "LLM · RAG",
         title: "Generador de flashcards médicas con RAG",
+        summary: "App de chat que genera flashcards médicas con RAG sobre los libros de MedQA, comparando embeddings biomédicos y LLMs locales.",
+        highlight: "4,6/5 en evaluación clínica (Llama 2 + S-BioMed-RoBERTa)",
         problem:
           "Preparar tarjetas de estudio de medicina a partir de libros toma tiempo, y un LLM sin fuentes puede inventar respuestas.",
         solution:
@@ -134,6 +137,7 @@ export const es: Content = {
         group: "ai",
         kind: "Herramienta de datos · ML",
         title: "Video Frame Classifier",
+        summary: "Herramienta web para etiquetar frames de video con atajos de teclado y exportar las etiquetas a CSV para armar datasets.",
         problem:
           "Armar un dataset a partir de videos implica revisar y etiquetar frames uno por uno, un trabajo lento y fácil de equivocar.",
         solution:
@@ -151,6 +155,8 @@ export const es: Content = {
         group: "ai",
         kind: "Visión por computadora · Prototipo",
         title: "Pap Smear Analyzer",
+        summary: "Prototipo web que corre detección de objetos con YOLOv8 sobre imágenes de citología y devuelve la imagen anotada con conteos por clase.",
+        highlight: "Prototipo de punta a punta: interfaz, API y modelo",
         problem:
           "Revisar imágenes de citología de Papanicolaou exige localizar y contar células a mano.",
         solution:
@@ -169,6 +175,8 @@ export const es: Content = {
         group: "ai",
         kind: "Full stack · NLP",
         title: "Villaizan CMS con análisis de sentimientos",
+        summary: "CMS full stack con un servicio de análisis de sentimientos (BERT multilingüe) desplegado en AWS y un dashboard de opiniones.",
+        highlight: "Scrum Master con Jira · contribuidor con más commits (121)",
         problem:
           "Gestionar el contenido de una heladería y entender de forma automática el tono de los comentarios de sus clientes.",
         solution:
@@ -187,6 +195,8 @@ export const es: Content = {
         group: "software",
         kind: "Full stack · Backend y base de datos",
         title: "Plataforma de gestión de proyectos de software",
+        summary: "App web para gestionar proyectos de software: acta de constitución, EDT, cronograma, backlog, presupuesto y riesgos.",
+        highlight: "Responsable de backend y base de datos · equipo de 9 · 125 commits",
         problem:
           "Un equipo de software necesita tener en un solo lugar los artefactos de gestión de su proyecto: acta de constitución, EDT, cronograma, backlog, presupuesto y riesgos.",
         solution:
@@ -202,6 +212,8 @@ export const es: Content = {
         group: "software",
         kind: "Full stack · Java y C#",
         title: "Sistema de gestión de ventas e-commerce",
+        summary: "Sistema de ventas con carrito, pedidos con seguimiento, reseñas y reportes: backend en Java con servicios web y cliente de escritorio en C#.",
+        highlight: "Lideré el proyecto · full stack · equipo de 5 · 175 commits",
         problem:
           "Una tienda en línea necesita gestionar clientes, vendedores, productos y pedidos de punta a punta.",
         solution:
@@ -217,6 +229,8 @@ export const es: Content = {
         group: "software",
         kind: "Optimización · Backend",
         title: "Enrutamiento de paquetes para envíos aéreos",
+        summary: "Algoritmo de colonia de hormigas en Java que asigna envíos a vuelos respetando plazos, capacidad y husos horarios.",
+        highlight: "Implementé el ACO · equipo de 5 · 78 commits, el mayor aporte",
         problem:
           "Decidir en qué vuelos viaja cada paquete cuando hay muchas combinaciones posibles entre aeropuertos.",
         solution:
@@ -275,20 +289,6 @@ export const es: Content = {
       ],
     },
   },
-  more: [
-    {
-      name: "LenguajeDeProgramacion1",
-      href: "https://github.com/gabo52/LenguajeDeProgramacion1",
-      lang: "C++",
-      desc: "Soluciones de evaluaciones del curso, abiertas a pull requests de otros estudiantes. 15 estrellas.",
-    },
-    {
-      name: "OAC",
-      href: "https://github.com/gabo52/OAC",
-      lang: "C · Assembly",
-      desc: "Organización y Arquitectura de Computadoras: producto interno y contraste de imagen con ensamblador x86 y SIMD.",
-    },
-  ],
   skills: {
     title: "Habilidades",
     groups: [

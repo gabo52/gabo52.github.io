@@ -11,6 +11,8 @@ export type Research = {
   title: string;
   period: string;
   lab: string;
+  /** Una o dos frases que se leen sin abrir los detalles. */
+  summary: string;
   problem: string;
   approach: string;
   models: string[];
@@ -29,6 +31,10 @@ export type Project = {
   group: ProjectGroup;
   kind: string;
   title: string;
+  /** Una línea que se lee sin abrir los detalles. */
+  summary: string;
+  /** Dato clave visible: resultado (IA) o rol breve (software). */
+  highlight?: string;
   problem: string;
   solution: string;
   stack: string[];
@@ -64,7 +70,7 @@ export type Content = {
     role: string;
     result: string;
     education: string;
-    moreOnGithub: string;
+    details: string;
     projectGroups: Record<ProjectGroup, string>;
     pendingTitle: string;
     footer: string;
@@ -86,7 +92,6 @@ export type Content = {
     jobs: Job[];
     education: { school: string; degree: string; period: string; details: string[] };
   };
-  more: { name: string; href: string; lang: string; desc: string }[];
   skills: { title: string; groups: { name: string; items: string[] }[] };
   credentials: {
     title: string;
