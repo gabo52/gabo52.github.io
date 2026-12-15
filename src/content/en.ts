@@ -172,9 +172,9 @@ export const en: Content = {
           "Managing an ice cream shop's content and automatically understanding the tone of its customers' comments.",
         solution:
           "Turborepo monorepo: CMS and landing page in Next.js, a NestJS API with Prisma, and a Flask service that labels each comment as positive, neutral or negative with a multilingual BERT model (Hugging Face Transformers), deployed on AWS. It includes a sentiment dashboard with trends over time, distribution, a word cloud and filters by date and product.",
-        stack: ["Next.js", "NestJS", "Prisma", "Flask", "Transformers", "TypeScript", "AWS"],
+        stack: ["Next.js", "NestJS", "Prisma", "Flask", "Transformers", "TypeScript", "AWS", "Jira"],
         role:
-          "Team Scrum Master and the repository's top contributor (121 commits). I built the sentiment service, the sentiment and survey dashboard, and the Villaparadas module.",
+          "Team Scrum Master: I organized the team's work with Jira. I was also the repository's top contributor (121 commits). I built the sentiment service, the sentiment and survey dashboard, and the Villaparadas module.",
         result: "Delivered in the 2024-2 term. [PENDIENTE: demo or screenshots]",
         links: [
           { label: "Repository", href: "https://github.com/JuanAngelo1/DP2-Villaizan-CMS" },

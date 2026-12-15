@@ -173,9 +173,9 @@ export const es: Content = {
           "Gestionar el contenido de una heladería y entender de forma automática el tono de los comentarios de sus clientes.",
         solution:
           "Monorepo con Turborepo: CMS y landing en Next.js, API en NestJS con Prisma, y un servicio en Flask que clasifica cada comentario como positivo, neutro o negativo con un modelo BERT multilingüe (Hugging Face Transformers), desplegado en AWS. Incluye un dashboard de sentimientos con la evolución en el tiempo, la distribución, una nube de palabras y filtros por fecha y producto.",
-        stack: ["Next.js", "NestJS", "Prisma", "Flask", "Transformers", "TypeScript", "AWS"],
+        stack: ["Next.js", "NestJS", "Prisma", "Flask", "Transformers", "TypeScript", "AWS", "Jira"],
         role:
-          "Scrum Master del equipo y el contribuidor con más commits del repositorio (121). Hice el servicio de sentimientos, el dashboard de sentimientos y encuestas, y el módulo de Villaparadas.",
+          "Scrum Master del equipo: organicé el trabajo del equipo con Jira. También fui el contribuidor con más commits del repositorio (121). Hice el servicio de sentimientos, el dashboard de sentimientos y encuestas, y el módulo de Villaparadas.",
         result: "Entregado en el ciclo 2024-2. [PENDIENTE: demo o capturas]",
         links: [
           { label: "Repositorio", href: "https://github.com/JuanAngelo1/DP2-Villaizan-CMS" },
