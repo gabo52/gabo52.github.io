@@ -1,6 +1,78 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+
+type NavItem = { id: string; label: string };
+
+/**
+ * Enlaces de sección que marcan cuál estás leyendo (aria-current).
+ * desktop: fila en la cabecera; mobile: fila desplazable bajo la cabecera.
+ */
+export function NavLinks({ items, variant }: { items: NavItem[]; variant: "desktop" | "mobile" }) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sections = items
+      .map((i) => document.getElementById(i.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0 || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) setActive(visible[0].target.id);
+      },
+      // Una franja en el medio de la pantalla decide qué sección está activa.
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [items]);
+
+  if (variant === "mobile") {
+    return (
+      <ul className="flex gap-1 overflow-x-auto px-3 py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {items.map(({ id, label }) => {
+          const isActive = active === id;
+          return (
+            <li key={id} className="shrink-0">
+              <a
+                href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
+                className={`block rounded-md px-3 py-1.5 transition-colors ${
+                  isActive ? "bg-accent-soft text-accent" : "text-muted hover:text-ink"
+                }`}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+
+  return (
+    <ul className="flex items-center gap-6 text-sm">
+      {items.map(({ id, label }) => {
+        const isActive = active === id;
+        return (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              aria-current={isActive ? "location" : undefined}
+              className={`relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-accent after:transition-opacity ${
+                isActive ? "text-ink after:opacity-100" : "text-muted after:opacity-0 hover:text-ink"
+              }`}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** Botón de tema: el ícono se intercambia por CSS según la clase .dark del <html>. */
 export function ThemeToggle({ label }: { label: string }) {

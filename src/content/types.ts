@@ -80,6 +80,8 @@ export type Content = {
     role: string;
     value: string;
     facts: string[];
+    /** Cifras clave que se leen en los primeros segundos; cada una lleva a su sección. */
+    proof: { value: string; label: string; href: string }[];
     ctaPrimary: string;
     ctaCv: string;
     figureCaption: string;

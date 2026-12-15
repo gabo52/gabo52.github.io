@@ -56,6 +56,11 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* En móvil la cabecera suma la fila de navegación. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 7.5rem; }
+}
+
 body {
   background: var(--bg);
   color: var(--ink);

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Content, LinkItem, Project } from "@/content/types";
 import { isPending, LINKS, PENDING, SHOW_PENDING, SITE_URL } from "@/lib/site";
 import { HeroFigure } from "./HeroFigure";
-import { LangSwitch, ThemeToggle } from "./HeaderControls";
+import { LangSwitch, NavLinks, ThemeToggle } from "./HeaderControls";
 import { PendingChip, Txt } from "./Pending";
 
 /* ---------- orden de proyectos ---------- */
@@ -221,6 +221,7 @@ export function Portfolio({ c }: { c: Content }) {
     ["skills", ui.nav.skills],
     ["contact", ui.nav.contact],
   ] as const;
+  const navItems = nav.map(([id, label]) => ({ id, label }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -255,21 +256,16 @@ export function Portfolio({ c }: { c: Content }) {
             <span className="hidden font-mono text-sm text-muted sm:inline">gabriel durán</span>
           </a>
           <nav aria-label={isEs ? "Secciones" : "Sections"} className="hidden md:block">
-            <ul className="flex items-center gap-6 text-sm text-muted">
-              {nav.map(([id, label]) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="transition-colors hover:text-ink">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavLinks items={navItems} variant="desktop" />
           </nav>
           <div className="flex items-center gap-2">
             <LangSwitch href={otherHref} hrefLang={otherLang} label={ui.langSwitch.label} target={ui.langSwitch.target} />
             <ThemeToggle label={ui.themeToggle} />
           </div>
         </div>
+        <nav aria-label={isEs ? "Secciones" : "Sections"} className="border-t border-line md:hidden">
+          <NavLinks items={navItems} variant="mobile" />
+        </nav>
       </header>
 
       <main id="main" className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -287,7 +283,17 @@ export function Portfolio({ c }: { c: Content }) {
               </h1>
               <p className="mt-3 font-mono text-lg text-accent sm:text-xl">{c.hero.role}</p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{c.hero.value}</p>
-              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-faint">
+              <ul className="mt-7 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line">
+                {c.hero.proof.map((p) => (
+                  <li key={p.label} className="bg-surface">
+                    <a href={p.href} className="block h-full px-3 py-3 transition-colors hover:bg-bg sm:px-4">
+                      <span className="block font-mono text-lg text-ink sm:text-xl">{p.value}</span>
+                      <span className="mt-1 block text-[11px] leading-snug text-muted sm:text-xs">{p.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-faint">
                 {c.hero.facts.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
@@ -385,9 +391,9 @@ export function Portfolio({ c }: { c: Content }) {
                 {sortProjects(c.projects.items.filter((p) => p.group === "ai")).map((p) => (
                   <article key={p.id} aria-labelledby={`${p.id}-t`} className="flex flex-col rounded-lg border border-line bg-surface p-5 sm:p-6">
                     <p className="font-mono text-[11px] tracking-wide text-accent uppercase">{p.kind}</p>
-                    <h3 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
+                    <h4 id={`${p.id}-t`} className="mt-2 text-lg font-semibold tracking-tight">
                       {p.title}
-                    </h3>
+                    </h4>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
                     {p.highlight && (
                       <p className="mt-3 font-mono text-xs leading-relaxed text-accent">→ {p.highlight}</p>
@@ -413,9 +419,9 @@ export function Portfolio({ c }: { c: Content }) {
                   return (
                     <li key={p.id} className="px-5 py-4 sm:px-6">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h3 id={`${p.id}-t`} className="font-semibold tracking-tight">
+                        <h4 id={`${p.id}-t`} className="font-semibold tracking-tight">
                           {p.title}
-                        </h3>
+                        </h4>
                         <span className="font-mono text-[11px] tracking-wide text-faint uppercase">{p.kind}</span>
                       </div>
                       <p className="mt-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>

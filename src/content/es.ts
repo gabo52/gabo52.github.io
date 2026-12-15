@@ -41,6 +41,11 @@ export const es: Content = {
     value:
       "IA aplicada a salud y automatización: entreno modelos de deep learning y los llevo hasta una aplicación que otras personas pueden usar.",
     facts: ["Lima, Perú", "Ing. Informática PUCP · quinto superior", "Español nativo · inglés B2"],
+    proof: [
+      { value: "97,9 %", label: "F1 · tesis de ultrasonido", href: "#lus-classification-t" },
+      { value: "4,6/5", label: "evaluación clínica · RAG", href: "#medical-flashcards-rag-t" },
+      { value: "40+", label: "personas capacitadas en IA", href: "#experience" },
+    ],
     ctaPrimary: "Ver investigación",
     ctaCv: "Descargar CV",
     figureCaption: "fig. 01 — barrido sectorial de ultrasonido pulmonar (ilustración)",
@@ -49,7 +54,7 @@ export const es: Content = {
     title: "Sobre mí",
     paragraphs: [
       "Soy bachiller en Ingeniería Informática por la PUCP. Entreno modelos de deep learning para salud, como el de mi tesis sobre ultrasonido pulmonar en zonas rurales, y los llevo hasta una API y una interfaz que se puedan usar.",
-      "Automaticé procesos con IA en PwC y soy jefe de práctica de Machine Learning, Deep Learning y NLP en la PUCP. Busco mi primer rol como ML / AI Engineer.",
+      "En PwC automaticé procesos con bots, web scraping y SAP, y dicté capacitaciones de IA. Soy jefe de práctica de Machine Learning, Deep Learning y NLP en la PUCP. Busco mi primer rol como ML / AI Engineer.",
     ],
   },
   research: {
@@ -156,7 +161,7 @@ export const es: Content = {
         kind: "Visión por computadora · Prototipo",
         title: "Pap Smear Analyzer",
         summary: "Prototipo web que corre detección de objetos con YOLOv8 sobre imágenes de citología y devuelve la imagen anotada con conteos por clase.",
-        highlight: "Prototipo de punta a punta: interfaz, API y modelo",
+        highlight: "Prototipo de punta a punta: interfaz, API e integración del detector",
         problem:
           "Revisar imágenes de citología de Papanicolaou exige localizar y contar células a mano.",
         solution:

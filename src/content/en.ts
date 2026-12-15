@@ -41,6 +41,11 @@ export const en: Content = {
     value:
       "Applied AI for healthcare and automation: I train deep learning models and take them all the way to an application other people can use.",
     facts: ["Lima, Peru", "B.S. Computer Engineering, PUCP · top 20%", "Spanish (native) · English B2"],
+    proof: [
+      { value: "97.9%", label: "F1 · ultrasound thesis", href: "#lus-classification-t" },
+      { value: "4.6/5", label: "clinical score · RAG", href: "#medical-flashcards-rag-t" },
+      { value: "40+", label: "people trained in AI", href: "#experience" },
+    ],
     ctaPrimary: "See research",
     ctaCv: "Download CV",
     figureCaption: "fig. 01 — lung ultrasound sector scan (illustration)",
@@ -49,7 +54,7 @@ export const en: Content = {
     title: "About me",
     paragraphs: [
       "I hold a B.S. in Computer Engineering from PUCP. I train deep learning models for healthcare, like my thesis on lung ultrasound for rural areas, and take them all the way to an API and an interface people can use.",
-      "I automated processes with AI at PwC and I'm a teaching assistant for Machine Learning, Deep Learning and NLP at PUCP. I'm looking for my first ML / AI Engineer role.",
+      "At PwC I automated processes with bots, web scraping and SAP, and delivered AI training. I'm a teaching assistant for Machine Learning, Deep Learning and NLP at PUCP, looking for my first ML / AI Engineer role.",
     ],
   },
   research: {
@@ -156,7 +161,7 @@ export const en: Content = {
         kind: "Computer vision · Prototype",
         title: "Pap Smear Analyzer",
         summary: "Web prototype that runs YOLOv8 object detection on cytology images and returns the annotated image with per-class counts.",
-        highlight: "End-to-end prototype: UI, API and model",
+        highlight: "End-to-end prototype: UI, API and detector integration",
         problem: "Reviewing Pap smear cytology images means locating and counting cells by hand.",
         solution:
           "Web prototype: upload and crop an image, a Flask service runs a YOLOv8 detector (Ultralytics + OpenCV) and returns the annotated image with per-class counts and average confidence. Analyses are kept in a history.",
