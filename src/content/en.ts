@@ -177,6 +177,20 @@ export const en: Content = {
         ],
       },
       {
+        id: "project-management-platform",
+        kind: "Full stack · Back end & database",
+        title: "Software project management platform",
+        problem:
+          "A software team needs its project management artifacts in one place: project charter, WBS, schedule, backlog, budget and risks.",
+        solution:
+          "Web app to create projects and manage their project charter, WBS, schedule, product backlog with user stories, team, budget, communication matrix, risk catalog, meeting minutes and team self-assessment. Next.js front end with Tailwind, and a REST API in Express with JWT authentication on MySQL.",
+        stack: ["Next.js", "React", "Tailwind", "Node.js", "Express", "MySQL", "JWT"],
+        role:
+          "Team of 9. I was the back-end and database lead and the top contributor (125 commits). I owned the MySQL schema and stored procedures, and built API routes (projects, users, user stories with states and priorities, WBS and tools) and middlewares.",
+        result: "Delivered in the 2023-2 term of the Software Engineering course.",
+        links: [{ label: "GitHub", href: LINKS.github }],
+      },
+      {
         id: "ant-colony-routing",
         kind: "Optimization · Back end",
         title: "Air cargo package routing",

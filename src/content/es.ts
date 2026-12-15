@@ -178,6 +178,20 @@ export const es: Content = {
         ],
       },
       {
+        id: "project-management-platform",
+        kind: "Full stack · Backend y base de datos",
+        title: "Plataforma de gestión de proyectos de software",
+        problem:
+          "Un equipo de software necesita tener en un solo lugar los artefactos de gestión de su proyecto: acta de constitución, EDT, cronograma, backlog, presupuesto y riesgos.",
+        solution:
+          "Aplicación web para crear proyectos y gestionar su acta de constitución, EDT, cronograma, product backlog con historias de usuario, equipo, presupuesto, matriz de comunicaciones, catálogo de riesgos, actas de reunión y autoevaluación del equipo. Frontend en Next.js con Tailwind, y API REST en Express con autenticación JWT sobre MySQL.",
+        stack: ["Next.js", "React", "Tailwind", "Node.js", "Express", "MySQL", "JWT"],
+        role:
+          "Equipo de 9. Fui el responsable de backend y de base de datos, y el contribuidor con más commits (125). Me encargué del esquema MySQL y los procedimientos almacenados, y desarrollé rutas de la API (proyectos, usuarios, historias de usuario con estados y prioridades, EDT y herramientas) y middlewares.",
+        result: "Entregado en el ciclo 2023-2 del curso de Ingeniería de Software.",
+        links: [{ label: "GitHub", href: LINKS.github }],
+      },
+      {
         id: "ant-colony-routing",
         kind: "Optimización · Backend",
         title: "Enrutamiento de paquetes para envíos aéreos",
