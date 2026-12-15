@@ -191,6 +191,19 @@ export const en: Content = {
         links: [{ label: "GitHub", href: LINKS.github }],
       },
       {
+        id: "ecommerce-sales-system",
+        kind: "Full stack · Java & C#",
+        title: "E-commerce sales management system",
+        problem: "An online store needs to manage customers, sellers, products and orders end to end.",
+        solution:
+          "Layered Java back end (models, controllers and MySQL access) exposed through JAX-WS web services, consumed by a C# desktop client (Windows Forms). It includes a shopping cart, orders with status tracking, 1-to-5 reviews, filtered search, promotions and JasperSoft reports.",
+        stack: ["Java", "JAX-WS", "MySQL", "C#", "Windows Forms", "JasperSoft"],
+        role:
+          "Team of 5. I was a full stack developer and the top contributor (175 commits). I built the shopping cart, order registration and listing, reviews, and the products-per-seller report.",
+        result: "Delivered in the 2023-1 term of the Programming Languages 2 course.",
+        links: [{ label: "GitHub", href: LINKS.github }],
+      },
+      {
         id: "ant-colony-routing",
         kind: "Optimization · Back end",
         title: "Air cargo package routing",
