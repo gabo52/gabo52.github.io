@@ -208,7 +208,7 @@ export const en: Content = {
         result:
           "Working end-to-end prototype. The detector still uses the base YOLOv8n weights. [PENDIENTE: model trained on cytology data and its metrics]",
         links: [
-          { label: "Repository", href: "https://github.com/gabo52/PaperSmealWeb" },
+          { label: "Repository", href: "https://github.com/gabo52/pap-smear-analyzer" },
           { label: "Demo", href: null },
         ],
       },

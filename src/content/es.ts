@@ -209,7 +209,7 @@ export const es: Content = {
         result:
           "Prototipo funcional de punta a punta. El detector todavía usa los pesos base de YOLOv8n. [PENDIENTE: modelo entrenado en citología y sus métricas]",
         links: [
-          { label: "Repositorio", href: "https://github.com/gabo52/PaperSmealWeb" },
+          { label: "Repositorio", href: "https://github.com/gabo52/pap-smear-analyzer" },
           { label: "Demo", href: null },
         ],
       },
