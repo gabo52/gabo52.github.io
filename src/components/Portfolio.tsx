@@ -9,7 +9,9 @@ import { PendingChip, Txt } from "./Pending";
 
 /** Orden de aparición: primero lo más relevante para un puesto de ML. */
 const PROJECT_ORDER = [
+  "ferreteria-chatbot",
   "medical-flashcards-rag",
+  "safago",
   "sentiment-cms",
   "pap-smear-analyzer",
   "video-frame-classifier",

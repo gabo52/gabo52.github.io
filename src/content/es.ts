@@ -120,6 +120,44 @@ export const es: Content = {
     intro: "Herramientas y sistemas full stack: de la interfaz al servicio que corre el modelo o el algoritmo.",
     items: [
       {
+        id: "ferreteria-chatbot",
+        group: "ai",
+        kind: "Agente LLM · Function calling",
+        title: "Asistente de ventas por Messenger para ferreterías",
+        summary: "Chatbot que responde preguntas, consulta stock real y registra pedidos por Messenger, con function calling de OpenAI, búsqueda semántica en Qdrant y MySQL.",
+        highlight: "28/28 conversaciones correctas · 213 tests unitarios y 47 de integración",
+        problem: "Una ferretería necesita atender por Messenger sin que el bot invente precios, ofrezca productos agotados o registre pedidos que el cliente no confirmó.",
+        solution:
+          "El modelo decide qué información necesita con 4 herramientas (preguntas frecuentes en Qdrant, consulta de productos, preparar y registrar el pedido) y el código valida todo con zod. Precios, totales y stock salen de MySQL; el pedido solo se registra si el cliente confirma el resumen exacto, y el stock se descuenta en una transacción. Se conecta a Messenger con un webhook firmado y la Send API.",
+        stack: ["Node.js", "Express", "OpenAI", "Qdrant", "MySQL", "Messenger API", "zod"],
+        role:
+          "Proyecto individual, desarrollado como prueba técnica para un puesto de AI Developer: arquitectura, backend, prompts, integración con Messenger y pruebas.",
+        result: "28 de 28 conversaciones evaluadas con el modelo real fueron correctas. El webhook responde a Meta en 1 a 12 ms y procesa en segundo plano.",
+        links: [
+          { label: "Repositorio", href: "https://github.com/gabo52/ferreteria-chatbot" },
+          { label: "Demo en video", href: "https://drive.google.com/file/d/13NaPT7I4mlVcrnAAPxzxhSZ_nFPxX9Mt/view?usp=sharing" },
+        ],
+      },
+      {
+        id: "safago",
+        group: "ai",
+        kind: "LLM · App web",
+        title: "SAFAGO: recomendador de viajes con IA",
+        summary: "Plataforma web que recomienda destinos turísticos por conversación natural y busca vuelos en tiempo real.",
+        highlight: "Demo en vivo · contribuidor con más commits (10)",
+        problem: "Planificar un viaje obliga a saltar entre buscadores de destinos y de vuelos.",
+        solution:
+          "Chat en Next.js donde un LLM de OpenAI interpreta lo que busca el usuario, recomienda destinos y busca vuelos con SerpAPI (Google Flights), mostrando escalas, enlaces de reserva y de TripAdvisor. Las imágenes de los destinos salen de una base curada para evitar URLs inventadas por el modelo.",
+        stack: ["Next.js", "TypeScript", "OpenAI", "SerpAPI", "Zustand", "Vitest", "Vercel"],
+        role:
+          "Equipo de 2. Reemplacé el pipeline de N8N por una implementación propia en Next.js con OpenAI, agregué los segmentos y escalas de los vuelos, los enlaces de reserva y de TripAdvisor, y 67 tests unitarios del pipeline de IA.",
+        result: "Desplegado en Vercel y disponible en línea.",
+        links: [
+          { label: "Demo", href: "https://safago-lilac.vercel.app" },
+          { label: "Repositorio", href: "https://github.com/nazarethcr11/SAFAGO" },
+        ],
+      },
+      {
         id: "medical-flashcards-rag",
         group: "ai",
         kind: "LLM · RAG",
@@ -303,7 +341,7 @@ export const es: Content = {
       },
       {
         name: "LLMs y NLP",
-        items: ["RAG", "LangChain", "Ollama", "Hugging Face Transformers"],
+        items: ["RAG", "OpenAI (function calling)", "Qdrant", "LangChain", "Ollama", "Hugging Face Transformers"],
       },
       { name: "Lenguajes", items: ["Python", "TypeScript", "JavaScript", "Java", "C", "C++", "C#"] },
       {
