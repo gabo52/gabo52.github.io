@@ -173,7 +173,7 @@ export const es: Content = {
           "Equipo de 5 y primer autor del informe. Dividí los libros de MedQA en fragmentos y creé la base vectorial con embeddings, organicé los notebooks de experimentos y de preprocesamiento de MedQuAD, y documenté el README.",
         result:
           "Funcionó desplegado en local. En una evaluación clínica de 1 a 5 sobre 5 enfermedades, Llama 2 + S-BioMed-RoBERTa obtuvo el mejor promedio (4,6/5) y Phi-3.5, entre 3,4 y 3,6. Llama 2 también respondió más rápido (19,4 s por tema frente a 22,8–24,0 s). La evaluación detectó un tratamiento de gastritis incorrecto, y que Llama 2 + BioBERT tendía a seguir guías clínicas de EE. UU.",
-        links: [{ label: "Repositorio", href: "https://github.com/a20190202/PLN_Medical_Flashcard" }],
+        links: [{ label: "Repositorio", href: "https://github.com/gabo52/PLN_Medical_Flashcard" }],
       },
       {
         id: "video-frame-classifier",
