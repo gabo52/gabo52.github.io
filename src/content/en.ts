@@ -40,7 +40,7 @@ export const en: Content = {
     role: "AI & Machine Learning Engineer",
     value:
       "I build LLM agents and applications, and train deep learning models for healthcare. I take the idea all the way to a working app.",
-    facts: ["Lima, Peru", "B.S. Computer Engineering, PUCP · top 20%", "Spanish (native) · English B2"],
+    facts: ["Lima, Peru", "B.S. Computer Engineering, PUCP · top 20%", "Spanish (native) · English B2 (IELTS 6.5)"],
     proof: [
       { value: "28/28", label: "test scenarios · LLM agent", href: "#ferreteria-chatbot-t" },
       { value: "4.6/5", label: "medical review, 5 topics · RAG", href: "#medical-flashcards-rag-t" },
@@ -385,7 +385,7 @@ export const en: Content = {
         name: "Development & deployment",
         items: ["Flask", "React", "Next.js", "NestJS", "Node.js", "Spring Boot", "AWS", "SQL", "Git", "Claude Code"],
       },
-      { name: "Spoken languages", items: ["Spanish (native)", "English B2 · Work and Travel in the US (2022–2023)"] },
+      { name: "Spoken languages", items: ["Spanish (native)", "English B2 (IELTS 6.5) · Work and Travel in the US (2022–2023)"] },
     ],
   },
   credentials: {
@@ -399,6 +399,7 @@ export const en: Content = {
     activitiesTitle: "Activities",
     activities: [
       { role: "Speaker", name: "Winter Camp on Artificial Intelligence, PUCP", year: "2026" },
+      { role: "Staff and poster presenter", name: "WAIMLAP", year: "2026" },
       { role: "Attendee", name: "Machine Learning Summer School, UCSP", year: "2025" },
       { role: "Attendee", name: "IEEE UFFC Latin American Ultrasonics Workshop, PUCP", year: "2026" },
     ],

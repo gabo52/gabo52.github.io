@@ -611,7 +611,7 @@ export function Portfolio({ c }: { c: Content }) {
                   <li key={a.name} className="grid grid-cols-[3.5rem_1fr] gap-3 py-3">
                     <span className="font-mono text-xs leading-6 text-faint">{a.year}</span>
                     <p>
-                      <span className={a.role === "Ponente" || a.role === "Speaker" ? "font-semibold text-accent" : "text-muted"}>
+                      <span className={a.role !== "Asistente" && a.role !== "Attendee" ? "font-semibold text-accent" : "text-muted"}>
                         {a.role}
                       </span>{" "}
                       · {a.name}
