@@ -152,7 +152,7 @@ function Details({ label, compact = false, children }: { label: string; compact?
 function GroupTitle({ children }: { children: ReactNode }) {
   return (
     <h3 className="mb-4 flex items-center gap-3 font-mono text-xs tracking-widest text-faint uppercase">
-      <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+      <span className="size-1.5 rounded-full bg-faint" aria-hidden="true" />
       {children}
     </h3>
   );
@@ -199,7 +199,7 @@ function Section({
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-10 sm:py-16">
       <div className="grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
         <header className="lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-xs text-accent">{index}</p>
+          <p className="font-mono text-xs text-faint">{index}</p>
           <h2 id={`${id}-title`} className="mt-2 text-2xl font-semibold tracking-tight">
             {title}
           </h2>
@@ -219,7 +219,7 @@ function ButtonLink({ link }: { link: LinkItem }) {
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition ${
-        link.primary ? "bg-ink text-bg hover:opacity-85" : "border border-line bg-bg hover:border-accent"
+        link.primary ? "bg-accent text-bg hover:opacity-85" : "border border-line bg-bg hover:border-accent"
       }`}
     >
       {link.label}
@@ -239,7 +239,7 @@ function CompactList({ title, items, ui }: { title: string; items: Project[]; ui
               {p.title}
             </h4>
             <p className="mt-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
-            {p.highlight && <p className="mt-1.5 text-sm text-accent">{p.highlight}</p>}
+            {p.highlight && <p className="mt-1.5 text-sm font-medium text-ink">{p.highlight}</p>}
             <p className="mt-1.5 text-xs text-muted max-sm:hidden">{p.stack.slice(0, 4).join(" · ")}</p>
             <div className="flex flex-wrap items-start gap-x-5">
               <Details label={ui.details} compact>
@@ -353,7 +353,7 @@ export function Portfolio({ c }: { c: Content }) {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+                  className="inline-flex h-11 items-center rounded-md bg-accent px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
                 >
                   {c.hero.ctaPrimary}
                 </a>
@@ -407,12 +407,12 @@ export function Portfolio({ c }: { c: Content }) {
                     </div>
                   )}
                   <div className="flex min-w-0 flex-col">
-                    <p className="font-mono text-xs tracking-wide text-accent uppercase">{p.kind}</p>
+                    <p className="font-mono text-xs tracking-wide text-muted uppercase">{p.kind}</p>
                     <h3 id={`${p.id}-t`} className="mt-2 text-xl font-semibold tracking-tight">
                       {p.title}
                     </h3>
                     <p className="mt-2 leading-relaxed text-ink/90">{p.summary}</p>
-                    {p.highlight && <p className="mt-3 text-sm leading-relaxed font-medium text-accent">{p.highlight}</p>}
+                    {p.highlight && <p className="mt-3 text-sm leading-relaxed font-semibold text-ink">{p.highlight}</p>}
                     <div className="mt-4">
                       <Chips items={p.stack.slice(0, 5)} label={ui.stack} />
                     </div>
@@ -450,7 +450,7 @@ export function Portfolio({ c }: { c: Content }) {
             {c.research.items.map((r) => (
               <article key={r.id} aria-labelledby={`${r.id}-t`} className="rounded-lg border border-line bg-surface p-5 sm:p-7">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-                  <span className="rounded-sm bg-accent-soft px-2 py-0.5 text-accent">{r.tag}</span>
+                  <span className="rounded-sm border border-line px-2 py-0.5 text-muted">{r.tag}</span>
                   <span className="text-faint">{r.period}</span>
                 </div>
                 <h3 id={`${r.id}-t`} className="mt-3 text-xl font-semibold tracking-tight">
@@ -479,7 +479,7 @@ export function Portfolio({ c }: { c: Content }) {
                     <Field label={ui.models}>
                       <ul className="flex flex-wrap gap-1.5">
                         {r.models.map((m) => (
-                          <li key={m} className="rounded-sm border border-accent/40 px-2 py-0.5 font-mono text-xs text-accent">
+                          <li key={m} className="rounded-sm border border-line px-2 py-0.5 font-mono text-xs text-muted">
                             <Txt title={ui.pendingTitle}>{m}</Txt>
                           </li>
                         ))}
@@ -517,7 +517,7 @@ export function Portfolio({ c }: { c: Content }) {
                   <p className="text-sm text-faint">{j.place}</p>
                   <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed">
                     {j.bullets.map((b) => (
-                      <li key={b} className="relative pl-4 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2 before:bg-accent">
+                      <li key={b} className="relative pl-4 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2 before:bg-faint">
                         {b}
                       </li>
                     ))}
@@ -611,7 +611,7 @@ export function Portfolio({ c }: { c: Content }) {
                   <li key={a.name} className="grid grid-cols-[3.5rem_1fr] gap-3 py-3">
                     <span className="font-mono text-xs leading-6 text-faint">{a.year}</span>
                     <p>
-                      <span className={a.role !== "Asistente" && a.role !== "Attendee" ? "font-semibold text-accent" : "text-muted"}>
+                      <span className={a.role !== "Asistente" && a.role !== "Attendee" ? "font-semibold text-ink" : "text-muted"}>
                         {a.role}
                       </span>{" "}
                       · {a.name}
@@ -636,7 +636,7 @@ export function Portfolio({ c }: { c: Content }) {
             <a
               href={cvHref}
               download
-              className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
+              className="inline-flex h-11 items-center rounded-md bg-accent px-5 text-sm font-medium text-bg transition-opacity hover:opacity-85"
             >
               {c.contact.cv}
             </a>
