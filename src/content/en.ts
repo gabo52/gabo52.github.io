@@ -125,7 +125,7 @@ export const en: Content = {
         kind: "LLM agent · Function calling",
         title: "Messenger sales assistant for hardware stores",
         summary: "Chatbot that answers questions, checks real stock and takes orders on Messenger, using OpenAI function calling, semantic search in Qdrant and MySQL.",
-        highlight: "28/28 correct conversations · 213 unit and 47 integration tests",
+        highlight: "Technical assessment · 28/28 correct conversations · 213 unit and 47 integration tests",
         problem: "A hardware store needs to serve customers on Messenger without the bot making up prices, offering out-of-stock items or placing orders the customer never confirmed.",
         solution:
           "The model decides what it needs through 4 tools (FAQ search in Qdrant, product lookup, prepare and place the order) and the code validates everything with zod. Prices, totals and stock come from MySQL; an order is placed only when the customer confirms the exact summary, and stock is decremented in a transaction. It connects to Messenger through a signed webhook and the Send API.",

@@ -125,7 +125,7 @@ export const es: Content = {
         kind: "Agente LLM · Function calling",
         title: "Asistente de ventas por Messenger para ferreterías",
         summary: "Chatbot que responde preguntas, consulta stock real y registra pedidos por Messenger, con function calling de OpenAI, búsqueda semántica en Qdrant y MySQL.",
-        highlight: "28/28 conversaciones correctas · 213 tests unitarios y 47 de integración",
+        highlight: "Prueba técnica · 28/28 conversaciones correctas · 213 tests unitarios y 47 de integración",
         problem: "Una ferretería necesita atender por Messenger sin que el bot invente precios, ofrezca productos agotados o registre pedidos que el cliente no confirmó.",
         solution:
           "El modelo decide qué información necesita con 4 herramientas (preguntas frecuentes en Qdrant, consulta de productos, preparar y registrar el pedido) y el código valida todo con zod. Precios, totales y stock salen de MySQL; el pedido solo se registra si el cliente confirma el resumen exacto, y el stock se descuenta en una transacción. Se conecta a Messenger con un webhook firmado y la Send API.",
