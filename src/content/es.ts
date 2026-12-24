@@ -158,7 +158,7 @@ export const es: Content = {
           "El modelo decide qué información necesita con 4 herramientas (preguntas frecuentes en Qdrant, consulta de productos, preparar y registrar el pedido) y el código valida todo con zod. Precios, totales y stock salen de MySQL; el pedido solo se registra si el cliente confirma el resumen exacto, y el stock se descuenta en una transacción. Se conecta a Messenger con un webhook firmado y la Send API.",
         stack: ["OpenAI", "Qdrant", "MySQL", "Node.js", "Messenger API", "Express", "zod"],
         role:
-          "Proyecto individual, desarrollado como prueba técnica para un puesto de AI Developer: arquitectura, backend, prompts, integración con Messenger y pruebas.",
+          "Proyecto individual, desarrollado como prueba técnica para un puesto de AI Developer: arquitectura, backend, prompts, integración con Messenger y pruebas. Lo programé con apoyo de Claude Code.",
         result:
           "Pasaron 28 de 28 escenarios de conversación propios, evaluados con el modelo real y comprobaciones automáticas. En pruebas locales, el webhook responde a Meta en 1 a 12 ms y procesa en segundo plano.",
         links: [
@@ -181,7 +181,7 @@ export const es: Content = {
           "Chat en Next.js donde un LLM de OpenAI interpreta lo que busca el usuario, recomienda destinos y busca vuelos con SerpAPI (Google Flights), mostrando escalas, enlaces de reserva y de TripAdvisor. Las imágenes de los destinos salen de una base curada para evitar URLs inventadas por el modelo.",
         stack: ["OpenAI", "Next.js", "TypeScript", "SerpAPI", "Vercel", "Zustand", "Vitest"],
         role:
-          "Equipo de 2. Reemplacé el pipeline de N8N por una implementación propia en Next.js con OpenAI, agregué los segmentos y escalas de los vuelos, los enlaces de reserva y de TripAdvisor, y 67 tests unitarios del pipeline de IA.",
+          "Equipo de 2. Reemplacé el pipeline de N8N por una implementación propia en Next.js con OpenAI, agregué los segmentos y escalas de los vuelos, los enlaces de reserva y de TripAdvisor, y 67 tests unitarios del pipeline de IA. Trabajé con apoyo de Claude Code.",
         result: "Desplegado en Vercel y disponible en línea.",
         links: [
           { label: "Probar la demo", href: "https://safago-lilac.vercel.app", primary: true },

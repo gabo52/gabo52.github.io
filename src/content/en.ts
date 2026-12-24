@@ -158,7 +158,7 @@ export const en: Content = {
           "The model decides what it needs through 4 tools (FAQ search in Qdrant, product lookup, prepare and place the order) and the code validates everything with zod. Prices, totals and stock come from MySQL; an order is placed only when the customer confirms the exact summary, and stock is decremented in a transaction. It connects to Messenger through a signed webhook and the Send API.",
         stack: ["OpenAI", "Qdrant", "MySQL", "Node.js", "Messenger API", "Express", "zod"],
         role:
-          "Solo project, built as a technical assessment for an AI Developer role: architecture, back end, prompts, Messenger integration and tests.",
+          "Solo project, built as a technical assessment for an AI Developer role: architecture, back end, prompts, Messenger integration and tests. I coded it with the help of Claude Code.",
         result:
           "28 of 28 self-written conversation scenarios passed, evaluated with the real model and automatic checks. In local tests, the webhook answers Meta in 1 to 12 ms and processes in the background.",
         links: [
@@ -181,7 +181,7 @@ export const en: Content = {
           "Next.js chat where an OpenAI LLM interprets what the user wants, recommends destinations and searches flights with SerpAPI (Google Flights), showing layovers, booking links and TripAdvisor links. Destination images come from a curated database to avoid URLs made up by the model.",
         stack: ["OpenAI", "Next.js", "TypeScript", "SerpAPI", "Vercel", "Zustand", "Vitest"],
         role:
-          "Team of 2. I replaced the N8N pipeline with a native Next.js implementation on OpenAI, added flight segments and layovers, booking and TripAdvisor links, and 67 unit tests for the AI pipeline.",
+          "Team of 2. I replaced the N8N pipeline with a native Next.js implementation on OpenAI, added flight segments and layovers, booking and TripAdvisor links, and 67 unit tests for the AI pipeline. I worked with the help of Claude Code.",
         result: "Deployed on Vercel and available online.",
         links: [
           { label: "Try the demo", href: "https://safago-lilac.vercel.app", primary: true },
