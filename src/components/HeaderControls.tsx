@@ -31,7 +31,7 @@ export function NavLinks({ items, variant }: { items: NavItem[]; variant: "deskt
 
   if (variant === "mobile") {
     return (
-      <ul className="flex gap-1 overflow-x-auto px-3 py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="flex gap-1 overflow-x-auto px-3 py-1 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map(({ id, label }) => {
           const isActive = active === id;
           return (
@@ -39,7 +39,7 @@ export function NavLinks({ items, variant }: { items: NavItem[]; variant: "deskt
               <a
                 href={`#${id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`block rounded-md px-3 py-1.5 transition-colors ${
+                className={`flex min-h-11 items-center rounded-md px-3 transition-colors ${
                   isActive ? "bg-accent-soft text-accent" : "text-muted hover:text-ink"
                 }`}
               >
@@ -94,7 +94,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-9 place-items-center rounded-md border border-line text-muted transition-colors hover:border-accent hover:text-ink"
+      className="grid size-11 place-items-center rounded-md border border-line text-muted transition-colors hover:border-accent hover:text-ink"
     >
       <svg className="theme-icon-moon size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" strokeLinejoin="round" />
@@ -139,7 +139,7 @@ export function LangSwitch({
       onClick={keepSection}
       aria-label={label}
       title={label}
-      className="grid h-9 min-w-9 place-items-center rounded-md border border-line px-2 font-mono text-xs tracking-wider text-muted transition-colors hover:border-accent hover:text-ink"
+      className="grid h-11 min-w-11 place-items-center rounded-md border border-line px-2 font-mono text-xs tracking-wider text-muted transition-colors hover:border-accent hover:text-ink"
     >
       {target}
     </a>

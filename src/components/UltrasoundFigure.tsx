@@ -52,19 +52,10 @@ const SPECKLE = (() => {
   return dots;
 })();
 
-const DEPTH_TICKS = [1, 2, 3, 4, 5, 6, 7, 8];
-
-export function HeroFigure({ caption }: { caption: string }) {
+export function UltrasoundFigure({ caption, className = "" }: { caption: string; className?: string }) {
   return (
-    <figure className="w-full">
+    <figure className={className}>
       <div className="relative overflow-hidden rounded-lg border border-line bg-[var(--scan-bg)] shadow-[0_1px_0_var(--line)]">
-        <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 font-mono text-[10px] tracking-widest text-[var(--scan-ink)]/60 uppercase">
-          <span>LUS · B-mode</span>
-          <span className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-[#5fd4c3]" aria-hidden="true" />
-            live
-          </span>
-        </div>
         <svg viewBox="0 0 400 300" className="block w-full" role="img" aria-label={caption}>
           <defs>
             <clipPath id="fan">
@@ -95,23 +86,9 @@ export function HeroFigure({ caption }: { caption: string }) {
           </g>
           <path d={FAN} fill="none" stroke="#5fd4c3" strokeOpacity="0.25" />
 
-          {/* Escala de profundidad */}
-          <g fontFamily="var(--font-plex-mono), monospace" fontSize="8" fill="#cfe9e4" fillOpacity="0.55">
-            {DEPTH_TICKS.map((cm) => {
-              const y = APEX.y + (cm * (R_OUT - 10)) / 8;
-              return (
-                <g key={cm}>
-                  <line x1="384" x2="390" y1={y} y2={y} stroke="#cfe9e4" strokeOpacity="0.4" />
-                  <text x="378" y={y + 3} textAnchor="end">{cm}</text>
-                </g>
-              );
-            })}
-            <text x="390" y="14" textAnchor="end">cm</text>
-            <text x="10" y="14">pleura → A-lines</text>
-          </g>
         </svg>
       </div>
-      <figcaption className="mt-3 font-mono text-[11px] text-faint">{caption}</figcaption>
+      <figcaption className="mt-2 text-xs text-faint">{caption}</figcaption>
     </figure>
   );
 }

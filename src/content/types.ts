@@ -1,7 +1,10 @@
 export type Locale = "es" | "en";
 
 /** href null = enlace que falta: se muestra como [PENDIENTE]. */
-export type LinkItem = { label: string; href: string | null };
+export type LinkItem = { label: string; href: string | null; primary?: boolean };
+
+/** Un paso de la conversación de la portada: mensaje, o herramienta que interviene. */
+export type TraceStep = { kind: "user" | "bot" | "tool"; text: string; tool?: string };
 
 export type Metric = { label: string; value: string };
 
@@ -29,6 +32,9 @@ export type ProjectGroup = "ai" | "software";
 export type Project = {
   id: string;
   group: ProjectGroup;
+  /** Se muestra en grande, con imagen o esquema. */
+  featured?: boolean;
+  image?: { src: string; width: number; height: number; alt: string; caption: string };
   kind: string;
   title: string;
   /** Una línea que se lee sin abrir los detalles. */
@@ -84,11 +90,17 @@ export type Content = {
     proof: { value: string; label: string; href: string }[];
     ctaPrimary: string;
     ctaCv: string;
-    figureCaption: string;
+    trace: { title: string; steps: TraceStep[]; caption: string };
   };
   about: { title: string; paragraphs: string[] };
-  research: { title: string; intro: string; items: Research[] };
-  projects: { title: string; intro: string; items: Project[] };
+  research: { title: string; intro: string; figureCaption: string; items: Research[] };
+  projects: {
+    title: string;
+    intro: string;
+    /** Esquema de las herramientas del asistente de ventas. */
+    toolsFigure: { title: string; rows: { tool: string; to: string }[]; note: string };
+    items: Project[];
+  };
   experience: {
     title: string;
     jobs: Job[];

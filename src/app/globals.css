@@ -8,7 +8,7 @@
   --surface: #fbfaf7;
   --ink: #15191c;
   --muted: #545c63;
-  --faint: #8a9198;
+  --faint: #626a71;
   --line: #dcd8cd;
   --accent: #0b6e66;
   --accent-soft: #d8ebe7;
@@ -22,7 +22,7 @@
   --surface: #11171a;
   --ink: #e4e9e7;
   --muted: #9aa6a3;
-  --faint: #6c7875;
+  --faint: #84918d;
   --line: #222b2f;
   --accent: #5fd4c3;
   --accent-soft: #12302c;
@@ -58,7 +58,7 @@ html {
 
 /* En móvil la cabecera suma la fila de navegación. */
 @media (max-width: 767px) {
-  html { scroll-padding-top: 7.5rem; }
+  html { scroll-padding-top: 8rem; }
 }
 
 body {
