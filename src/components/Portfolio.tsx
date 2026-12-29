@@ -235,12 +235,28 @@ function CompactList({ title, items, ui }: { title: string; items: Project[]; ui
       <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
         {items.map((p) => (
           <li key={p.id} className="px-4 pt-4 pb-1 sm:px-6">
-            <h4 id={`${p.id}-t`} className="font-semibold tracking-tight">
-              {p.title}
-            </h4>
-            <p className="mt-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
-            {p.highlight && <p className="mt-1.5 text-sm font-medium text-ink">{p.highlight}</p>}
-            <p className="mt-1.5 text-xs text-muted max-sm:hidden">{p.stack.slice(0, 4).join(" · ")}</p>
+            <div className={p.image ? "grid gap-4 md:grid-cols-[1fr_18rem] md:gap-6" : undefined}>
+              <div>
+                <h4 id={`${p.id}-t`} className="font-semibold tracking-tight">
+                  {p.title}
+                </h4>
+                <p className="mt-1 text-sm leading-relaxed text-ink/90">{p.summary}</p>
+                {p.highlight && <p className="mt-1.5 text-sm font-medium text-ink">{p.highlight}</p>}
+                <p className="mt-1.5 text-xs text-muted max-sm:hidden">{p.stack.slice(0, 4).join(" · ")}</p>
+              </div>
+              {p.image && (
+                <figure>
+                  <Image
+                    src={p.image.src}
+                    width={p.image.width}
+                    height={p.image.height}
+                    alt={p.image.alt}
+                    className="h-auto w-full rounded-md border border-line"
+                  />
+                  <figcaption className="mt-2 text-xs text-faint">{p.image.caption}</figcaption>
+                </figure>
+              )}
+            </div>
             <div className="flex flex-wrap items-start gap-x-5">
               <Details label={ui.details} compact>
                 <ProjectFields p={p} ui={ui} />

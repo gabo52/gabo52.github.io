@@ -311,18 +311,16 @@ export const es: Content = {
         group: "software",
         kind: "Optimización · Backend",
         title: "Enrutamiento de paquetes para envíos aéreos",
-        summary: "Algoritmo de colonia de hormigas en Java que asigna envíos a vuelos respetando plazos, capacidad y husos horarios.",
-        highlight:
-          "Proyecto de curso · implementé el ACO · equipo de 5",
+        image: { src: "/projects/rutas-aereas.webp", width: 900, height: 600, alt: "Mapa de la simulación con decenas de aviones entre América, Europa y Asia, en verde, amarillo o rojo según su ocupación.", caption: "Simulación con 240 envíos de prueba. El color indica la ocupación. Mapa © colaboradores de OpenStreetMap." },
+        summary: "Encuentra, para cada envío, la ruta que llega antes entre 30 aeropuertos, y simula la operación en un mapa hasta que colapsa.",
+        highlight: "Planificador con búsqueda exacta, hecho por mi cuenta en 2026 · amplía un proyecto de curso en equipo de 5",
         problem:
           "Decidir en qué vuelos viaja cada paquete cuando hay muchas combinaciones posibles entre aeropuertos.",
-        solution:
-          "Algoritmo de colonia de hormigas (ACO) en Java que asigna cada envío a una secuencia de vuelos. Respeta la hora de despacho, el plazo de entrega, la capacidad de los vuelos y de los almacenes, y los husos horarios. Corre en un backend Spring Boot con SQL, y un frontend en React con Leaflet muestra los envíos en un mapa.",
-        stack: ["Java", "Spring Boot", "SQL", "React", "Leaflet", "Material UI"],
-        role:
-          "Equipo de 5 y el contribuidor con más commits. Implementé el ACO (40 hormigas, 40 iteraciones, evaporación de feromonas) y las APIs del backend.",
+        solution: "Una búsqueda exacta recorre los vuelos por hora de salida y encuentra, para cada envío, la ruta que llega antes, directa o con escalas. Respeta el plazo de entrega, la capacidad de vuelos y almacenes, y los husos horarios, y evita las escalas que ahorran 30 minutos o menos. Optimiza cada envío por separado, no el conjunto. La colonia de hormigas (ACO) de la primera versión sigue disponible como alternativa. El backend es Spring Boot, y el frontend en React con Leaflet muestra la simulación, rastrea envíos y resume la operación en un panel.",
+        stack: ["Java", "Spring Boot", "SQLite", "React", "Leaflet", "Material UI"],
+        role: "En 2024, en un equipo de 5, implementé la colonia de hormigas y parte de las APIs del backend. En diciembre de 2026 retomé el proyecto por mi cuenta, con apoyo de Claude Code: cambié el planificador a la búsqueda exacta, agregué pruebas automáticas y corregí errores.",
         result: PENDING,
-        links: [{ label: "Repositorio", href: null }],
+        links: [{ label: "Repositorio", href: "https://github.com/gabo52/flight-package-routing" }],
       },
     ],
   },
